@@ -1,0 +1,250 @@
+{
+  "ma": "bi_44",
+  "seed": 44,
+  "sha256_checkpoint": "9eefd5578bd98a0105c87f53366627c5084384ee039ff25f5fe7122c41a95a16",
+  "sha256_giao_thuc": "bbf388a900decf0cbc06e3d171040edca01af7370bb7942125fc1798a24116e4",
+  "chot_truoc_suy_luan": "2026-12-01T12:55:06+07:00",
+  "huan_luyen": {
+    "p99": 42,
+    "limit": 64,
+    "cot_van_ban": "tach_tu",
+    "pad": 0,
+    "spec": {
+      "tach": true,
+      "attention": false,
+      "fasttext": false,
+      "mo_tang": "tat_ca",
+      "trong_so": true,
+      "phan_tram": 100,
+      "ho": "bilstm"
+    },
+    "config": {
+      "lr": 0.0005,
+      "hidden": 256,
+      "layers": 1,
+      "dropout": 0.4
+    },
+    "seed": 44,
+    "so_cau_train": 11346,
+    "so_cau_validation": 1576,
+    "ids_train_sha": "0778c1719feff20fb4400afec13bbf0408e443c1a728c74efd721a7cc40d7d0b",
+    "phien_ban_phobert": "86cd7fd4c148980922ac11a2cf5e257f2ba639e1",
+    "phien_ban_du_lieu": "2d76906157232f87e9883fa37ebfc91ffdee1f83",
+    "sha_parquet": {
+      "train": "7545fbab6bcebf2ee8bc529d455edb6ce626f71354c24e0422e9f2832806311a",
+      "validation": "68b0a7c97ced26c8c971e0a996719a345e7897870e8d3ea0d319cdce16b90514",
+      "test": "74a223204066690a2d6b6c3dac85178e8acc43b0a7f2b11e25e52d5837911e78"
+    },
+    "thiet_bi": "Tesla T4",
+    "versions": {
+      "underthesea": "9.5.0",
+      "torch": "2.14.1+cu130",
+      "transformers": "4.57.6",
+      "numpy": "2.3.5"
+    },
+    "sha_huan_luyen": "66eac3ed18337971e9fb3f81661700acc60a72c2556cf1b40f6564e62bf95028",
+    "epochs_tham_do": null,
+    "giay": 49.26816841600004,
+    "tham_so": 2278923,
+    "tham_so_hoc": 2278923,
+    "gpu_mib": 100.30322265625,
+    "validation": 0.8070079114560302,
+    "best_epoch": 18,
+    "history": [
+      {
+        "epoch": 1,
+        "train_f1": 0.6151197917244912,
+        "train_loss": 0.7689026082612631,
+        "val_f1": 0.642977245462379,
+        "val_loss": 0.5940551615546764,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 2,
+        "train_f1": 0.6833472117904297,
+        "train_loss": 0.5450620237001005,
+        "val_f1": 0.6771346949494076,
+        "val_loss": 0.5303315621927353,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 3,
+        "train_f1": 0.7190574238965466,
+        "train_loss": 0.4706047857917605,
+        "val_f1": 0.7073691410994488,
+        "val_loss": 0.535388533687481,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 4,
+        "train_f1": 0.7453310581298762,
+        "train_loss": 0.4131115566337777,
+        "val_f1": 0.7562562661978577,
+        "val_loss": 0.5396216328484547,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 5,
+        "train_f1": 0.7668030534262167,
+        "train_loss": 0.3666538013543983,
+        "val_f1": 0.7563796117830188,
+        "val_loss": 0.5630152837513211,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 6,
+        "train_f1": 0.7869466710305137,
+        "train_loss": 0.3202796495857221,
+        "val_f1": 0.7766446875498257,
+        "val_loss": 0.6206580325502945,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 7,
+        "train_f1": 0.8114549199120251,
+        "train_loss": 0.2821513805297731,
+        "val_f1": 0.7523627288982536,
+        "val_loss": 0.6081387944277435,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 8,
+        "train_f1": 0.8228787221587739,
+        "train_loss": 0.2575905120130677,
+        "val_f1": 0.7570858838411203,
+        "val_loss": 0.7955994294937708,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 9,
+        "train_f1": 0.8459251058775257,
+        "train_loss": 0.21999251805692904,
+        "val_f1": 0.7857879239594765,
+        "val_loss": 0.7344141493808193,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 10,
+        "train_f1": 0.8551813166001737,
+        "train_loss": 0.20543548703966277,
+        "val_f1": 0.7706964810413086,
+        "val_loss": 0.7748524764912919,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 11,
+        "train_f1": 0.8838142318199526,
+        "train_loss": 0.1749621546047242,
+        "val_f1": 0.7837349402493227,
+        "val_loss": 0.8587627727534886,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 12,
+        "train_f1": 0.8935716335876379,
+        "train_loss": 0.16203594280145533,
+        "val_f1": 0.7927661901555724,
+        "val_loss": 0.9886847913543056,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 13,
+        "train_f1": 0.9089831927114785,
+        "train_loss": 0.13079918501004645,
+        "val_f1": 0.7959422032118572,
+        "val_loss": 1.1756939990080721,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 14,
+        "train_f1": 0.9222435046750549,
+        "train_loss": 0.11207125324328124,
+        "val_f1": 0.7976343857765125,
+        "val_loss": 1.079499883640896,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 15,
+        "train_f1": 0.9253951548697618,
+        "train_loss": 0.10997018601209539,
+        "val_f1": 0.7907543056415326,
+        "val_loss": 1.2828191146636478,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 16,
+        "train_f1": 0.9290058753469329,
+        "train_loss": 0.09857517626615948,
+        "val_f1": 0.797713997150158,
+        "val_loss": 1.2844886244911002,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 17,
+        "train_f1": 0.9409617962486037,
+        "train_loss": 0.0901733157375377,
+        "val_f1": 0.8016309165695642,
+        "val_loss": 1.289800650501061,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 18,
+        "train_f1": 0.94560952507771,
+        "train_loss": 0.08390353042111698,
+        "val_f1": 0.8070079114560302,
+        "val_loss": 1.5306005222348094,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 19,
+        "train_f1": 0.951676754215756,
+        "train_loss": 0.06731993317202996,
+        "val_f1": 0.8021347137161051,
+        "val_loss": 1.778748314959651,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      },
+      {
+        "epoch": 20,
+        "train_f1": 0.9526146593872671,
+        "train_loss": 0.06609112170231192,
+        "val_f1": 0.7916832553185124,
+        "val_loss": 1.3645421292725899,
+        "thiet_bi": "Tesla T4",
+        "micro_batch": 64
+      }
+    ],
+    "kiem_tra_ngan": false,
+    "ngay": "2026-12-01T12:55:06+07:00"
+  },
+  "so_cau_test": 3166,
+  "sau_suy_luan": "2026-12-01T12:55:06+07:00",
+  "giay_suy_luan": 0.2794583699999862,
+  "so_luong_luong_cpu": 1,
+  "sha256_du_doan": "3df793f4e5e7914b02ebec4e53d063760e3e7902c7adec39ade688fdc0ac5c95",
+  "test": {
+    "macro_f1": 0.7601198979693596,
+    "accuracy": 0.901452937460518,
+    "f1_tieu_cuc": 0.9236259814418273,
+    "f1_trung_tinh": 0.4304635761589404,
+    "f1_tich_cuc": 0.926270136307311
+  }
+}
