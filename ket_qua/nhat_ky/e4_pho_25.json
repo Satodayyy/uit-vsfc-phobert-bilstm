@@ -1,0 +1,78 @@
+{
+  "ma": "e4_pho_25",
+  "seed": 42,
+  "sha256_checkpoint": "369d191a6b01fa48989485f74ea358ea81d7129b5801df35338182f81bb62609",
+  "sha256_giao_thuc": "bbf388a900decf0cbc06e3d171040edca01af7370bb7942125fc1798a24116e4",
+  "chot_truoc_suy_luan": "2026-12-01T13:00:50+07:00",
+  "huan_luyen": {
+    "config": {
+      "lr": 2e-05,
+      "dropout": 0.1
+    },
+    "spec": {
+      "tach": true,
+      "attention": false,
+      "fasttext": false,
+      "mo_tang": "tat_ca",
+      "trong_so": true,
+      "phan_tram": 25,
+      "ho": "phobert"
+    },
+    "seed": 42,
+    "so_cau_train": 2836,
+    "so_cau_validation": 1576,
+    "ids_train_sha": "8a36be406a85808408eabdb8404b678d0159fc4ec3bda9a4c7cb1857bf871dfb",
+    "limit": 64,
+    "cot_van_ban": "tach_tu",
+    "pad": 1,
+    "tham_so": 135000579,
+    "tham_so_hoc": 135000579,
+    "so_hang_cap_nhat": 2136,
+    "thiet_bi": "cuda",
+    "bf16": true,
+    "epochs": 3,
+    "batch": 32,
+    "dropout_encoder": 0.1,
+    "optimizer": "AdamW",
+    "bat_dau": "2026-12-01T12:59:56+07:00",
+    "history": [
+      {
+        "epoch": 1,
+        "train_f1": 0.5662935968721197,
+        "val_f1": 0.8173633278998738,
+        "train_loss": 0.8911620752337563,
+        "val_loss": 0.6002535036858432
+      },
+      {
+        "epoch": 2,
+        "train_f1": 0.7958144019932708,
+        "val_f1": 0.8331892325681768,
+        "train_loss": 0.5152622945454248,
+        "val_loss": 0.5423273154529905
+      },
+      {
+        "epoch": 3,
+        "train_f1": 0.8416655197825577,
+        "val_f1": 0.8331957427999863,
+        "train_loss": 0.3450523584022111,
+        "val_loss": 0.46331410282222607
+      }
+    ],
+    "best_epoch": 3,
+    "validation": 0.8331957427999863,
+    "giay": 52.49054665799997,
+    "ngay": "2026-12-01T13:00:49+07:00"
+  },
+  "so_cau_test": 3166,
+  "sau_suy_luan": "2026-12-01T13:00:55+07:00",
+  "giay_suy_luan": 2.8342431070000202,
+  "so_luong_luong_cpu": 1,
+  "sha256_du_doan": "f678f1ea7d2950624c205d8d4c2e4ce5d25d251d45c6c440dfc55183ddc8dcad",
+  "test": {
+    "macro_f1": 0.7965792031370093,
+    "accuracy": 0.9166140240050537,
+    "f1_tieu_cuc": 0.9403409090909091,
+    "f1_trung_tinh": 0.5053763440860215,
+    "f1_tich_cuc": 0.9440203562340967
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "ma": "e4_pho_50",
+  "seed": 42,
+  "sha256_checkpoint": "9a7eab8d4577278d858e722c155cd9ff8f037ec75013af40fe7d859b1cb9f563",
+  "sha256_giao_thuc": "bbf388a900decf0cbc06e3d171040edca01af7370bb7942125fc1798a24116e4",
+  "chot_truoc_suy_luan": "2026-12-01T13:02:31+07:00",
+  "huan_luyen": {
+    "config": {
+      "lr": 2e-05,
+      "dropout": 0.1
+    },
+    "spec": {
+      "tach": true,
+      "attention": false,
+      "fasttext": false,
+      "mo_tang": "tat_ca",
+      "trong_so": true,
+      "phan_tram": 50,
+      "ho": "phobert"
+    },
+    "seed": 42,
+    "so_cau_train": 5673,
+    "so_cau_validation": 1576,
+    "ids_train_sha": "c530cfaedbbb70ca15b328118748a9f78f6c9eb4c2682ee56ae4162f017f46ac",
+    "limit": 64,
+    "cot_van_ban": "tach_tu",
+    "pad": 1,
+    "tham_so": 135000579,
+    "tham_so_hoc": 135000579,
+    "so_hang_cap_nhat": 2902,
+    "thiet_bi": "cuda",
+    "bf16": true,
+    "epochs": 3,
+    "batch": 32,
+    "dropout_encoder": 0.1,
+    "optimizer": "AdamW",
+    "bat_dau": "2026-12-01T13:01:13+07:00",
+    "history": [
+      {
+        "epoch": 1,
+        "train_f1": 0.6427404301941247,
+        "val_f1": 0.8543904211275546,
+        "train_loss": 0.748548467160687,
+        "val_loss": 0.5569999517505436
+      },
+      {
+        "epoch": 2,
+        "train_f1": 0.8264703050797378,
+        "val_f1": 0.845072047195914,
+        "train_loss": 0.42516299685811987,
+        "val_loss": 0.48406746022744584
+      },
+      {
+        "epoch": 3,
+        "train_f1": 0.8860776438232643,
+        "val_f1": 0.8500156640800789,
+        "train_loss": 0.3091588523755655,
+        "val_loss": 0.5833361031812756
+      }
+    ],
+    "best_epoch": 1,
+    "validation": 0.8543904211275546,
+    "giay": 76.76916321700003,
+    "ngay": "2026-12-01T13:02:30+07:00"
+  },
+  "so_cau_test": 3166,
+  "sau_suy_luan": "2026-12-01T13:02:37+07:00",
+  "giay_suy_luan": 3.1933026979999113,
+  "so_luong_luong_cpu": 1,
+  "sha256_du_doan": "75b9823f8e7d598464bc8f541111d66dcdc50c62161c6123e545d9509e62da91",
+  "test": {
+    "macro_f1": 0.8029159310833318,
+    "accuracy": 0.9273531269740998,
+    "f1_tieu_cuc": 0.9463482173762547,
+    "f1_trung_tinh": 0.5161290322580645,
+    "f1_tich_cuc": 0.9462705436156763
+  }
+}
