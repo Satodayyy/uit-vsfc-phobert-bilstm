@@ -71,7 +71,7 @@ Phép so sánh tách từ giữa hai họ mô hình và các lượt E3 dùng c�
 
 ## Tái lập một lượt huấn luyện
 
-Nhóm thực hiện thí nghiệm trên Linux với Python 3.12 và PyTorch CPU. Ví dụ dưới đây tái lập lượt BiLSTM ở seed 42 từ thư mục gốc của dự án:
+Nhóm thực hiện thí nghiệm với Python 3.13.9 và PyTorch CPU (Và GPU-T4 trên Colab). Ví dụ dưới đây tái lập lượt BiLSTM ở seed 42 từ thư mục gốc của dự án:
 
 ```bash
 python -m pip install -r requirements.txt
