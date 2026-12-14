@@ -51,10 +51,9 @@ Bốn mô hình đều dùng **seed 42** và được chấm trên cùng **3.166
 | TF-IDF + hồi quy logistic (PyTorch) | 0,7514 | 0,8939 | 0,4164 |
 | BiLSTM | 0,7697 | 0,8945 | 0,4703 |
 | BiLSTM + attention + fastText | 0,7650 | 0,8907 | 0,4642 |
-| **PhoBERT-base-v2** | **0,8391** | **0,9371** | **0,6090** |
+| PhoBERT-base-v2 | 0,8385 | 0,9378 | 0,6059 |
 
-PhoBERT đạt điểm cao nhất ở cả ba chỉ số. So với BiLSTM cơ bản, PhoBERT cao hơn **0,0694 Macro-F1**. Có thể đối chiếu từng dòng trong bảng bằng bốn mã `lr_42`, `bi_42`, `att_42` và `pho_42`. [Kết quả từng lượt chạy](ket_qua/tat_ca.csv)
-
+PhoBERT đạt điểm cao nhất ở cả ba chỉ số. So với BiLSTM cơ bản, PhoBERT cao hơn **0,0688 Macro-F1**. Có thể đối chiếu từng dòng trong bảng bằng bốn mã `lr_42`, `bi_42`, `att_42` và `pho_42`. [Kết quả từng lượt chạy](ket_qua/tat_ca.csv)
 ## Các thí nghiệm
 
 | Mã | Nội dung |
