@@ -35,5 +35,7 @@
         "p95": 102.05695539989387
       }
     }
-  }
+  },
+  "thoi_diem_trong_ban_goc": "2026-11-20T14:49:03+07:00",
+  "ghi_chu_nguon": "Ảnh demo.png, các xác suất và 50 số đo trong do_tre.csv trùng với bản minh họa ngày 20/11/2026 dùng PhoBERT huấn luyện trên CPU. Trường thoi_diem giữ nguyên giá trị của tệp trên GitHub. Chưa có căn cứ xác nhận một lần đo mới vào ngày đó. Kết quả kiểm tra của PhoBERT huấn luyện trên GPU được lưu riêng trong ket_qua/nhat_ky/pho_42.json."
 }
