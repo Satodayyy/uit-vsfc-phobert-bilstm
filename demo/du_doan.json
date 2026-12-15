@@ -1,0 +1,39 @@
+{
+  "cau": "Thầy giải thích rõ, nhưng phần thực hành hơi ngắn.",
+  "du_doan": {
+    "BiLSTM": {
+      "tiêu cực": 0.9849547147750854,
+      "tích cực": 0.012477429583668709,
+      "trung tính": 0.002567844931036234
+    },
+    "PhoBERT": {
+      "tiêu cực": 0.9810075163841248,
+      "tích cực": 0.010096423327922821,
+      "trung tính": 0.008896048180758953
+    }
+  },
+  "thoi_diem": "2026-12-15T14:49:03+07:00",
+  "pham_vi": "API Gradio chạy tại localhost, dùng hai checkpoint E1 seed 42.",
+  "api": "/chay",
+  "do_tre": {
+    "so_luong_luong_cpu": 2,
+    "cau_tu_viet": [
+      "Thầy giải thích rõ, nhưng phần thực hành hơi ngắn.",
+      "Em đã nhận được đề cương môn học.",
+      "Bài giảng rất dễ hiểu.",
+      "Phòng máy thường gặp lỗi nên lớp mất nhiều thời gian chờ.",
+      "Môn học có hai buổi thực hành mỗi tuần."
+    ],
+    "cach_do": "Làm nóng một vòng, năm vòng đo. Bao gồm tiền xử lý và suy luận từng câu; loại thời gian tải mô hình và HTTP.",
+    "ms": {
+      "BiLSTM": {
+        "p50": 1.8146939996768197,
+        "p95": 2.5966766002056825
+      },
+      "PhoBERT": {
+        "p50": 68.5193959998287,
+        "p95": 102.05695539989387
+      }
+    }
+  }
+}
