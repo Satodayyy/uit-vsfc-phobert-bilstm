@@ -32,14 +32,14 @@ def ung_dung():
         except ValueError as err:
             raise gr.Error(str(err)) from err
     with gr.Blocks(title="UIT-VSFC · Nhóm 07") as ui:
-        gr.Markdown("# Phản hồi này mang cảm xúc gì?\nNhập một phản hồi tiếng Việt để so sánh **BiLSTM** và **PhoBERT** của Nhóm 07.")
+        gr.Markdown("# Phản hồi này mang cảm xúc gì?\nNhập một phản hồi tiếng Việt để so sánh **BiLSTM** và **PhoBERT** của Nhóm 08.")
         text=gr.Textbox(label="Phản hồi của sinh viên",lines=2,placeholder="Nhập câu cần phân loại…")
         submit=gr.Button("Phân loại",variant="primary")
         with gr.Row():
             bi=gr.Label(label="BiLSTM",num_top_classes=3)
             pho=gr.Label(label="PhoBERT",num_top_classes=3)
         gr.Examples([["Thầy giải thích rõ, nhưng phần thực hành hơi ngắn."],
-                     ["Môn học có hai buổi thực hành mỗi tuần."],
+                     ["Môn học có hai buổi thực hành mỗi tuần."]
                      ["Cô hướng dẫn tận tình và bài tập rất hữu ích."]],inputs=text,label="Câu thử")
         gr.Markdown("Ba giá trị là xác suất softmax chưa hiệu chỉnh. Với ý kiến trái chiều, nên đọc lại cả câu.")
         submit.click(chay,text,[bi,pho])
