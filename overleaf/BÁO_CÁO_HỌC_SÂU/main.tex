@@ -1,0 +1,617 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec,graphicx,geometry,amsmath,booktabs,array,tabularx,caption,setspace,indentfirst,titlesec,url,hyperref}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\geometry{top=2cm,bottom=2.5cm,left=3cm,right=2cm}
+\onehalfspacing\setlength{\parindent}{1.27cm}\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{Mục lục}\renewcommand{\chaptername}{Chương}
+\renewcommand{\tablename}{Bảng}\renewcommand{\figurename}{Hình}\renewcommand{\bibname}{Tài liệu tham khảo}
+\titleformat{\chapter}{\normalfont\Large\bfseries}{CHƯƠNG \thechapter.}{.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{25pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{.5em}{}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={Phân loại cảm xúc phản hồi sinh viên tiếng Việt trên UIT-VSFC},pdfauthor={Nhóm 08, DL11, Trường Đại học Sài Gòn}}
+\urlstyle{same}
+\raggedbottom
+\hyphenpenalty=10000
+\clubpenalty=10000
+\widowpenalty=10000
+\titlespacing*{\section}{0pt}{2.2ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.6ex}{1ex}
+\begin{document}
+\hypersetup{pageanchor=false}
+
+%-------------------------------------------
+% TRANG BÌA
+%-------------------------------------------
+\begin{titlepage}
+	\centering
+
+    \vspace*{.4cm}
+
+	\Large
+	\textbf{TRƯỜNG ĐẠI HỌC SÀI GÒN} \\
+	\textbf{KHOA TOÁN - ỨNG DỤNG} \\
+
+	\vspace{1cm}
+
+	\includegraphics[width=4cm]{sgu_logo.png}
+
+    \vspace{1.0cm}
+
+	\normalsize
+	\textbf{HỌC PHẦN: HỌC SÂU} \\
+
+	\vspace{0.3cm}
+
+    {\Large\bfseries ĐỀ TÀI\par}\vspace{.35cm}
+    {\LARGE\bfseries PHÂN LOẠI CẢM XÚC PHẢN HỒI SINH VIÊN\\ TIẾNG VIỆT TRÊN UIT-VSFC\par}
+
+    \vspace{1.0cm}
+
+	\normalsize
+	\textbf{NHÓM THỰC HIỆN: NHÓM 08} \\
+
+    \vspace{1.0cm}
+
+	\large
+	\begin{tabular}{l l}
+		\textbf{SINH VIÊN THỰC HIỆN:} \\
+		\textbf{NGUYỄN TRÍ SỰ} & \textbf{MSSV:} 3123580041 \\
+		\textbf{NGUYỄN QUỐC THUẬN} & \textbf{MSSV:} 3123580048 \\
+		\textbf{HUỲNH NHẬT THÀNH} & \textbf{MSSV:} 3123580044 \\
+	\end{tabular}
+
+	\vfill
+
+	\normalsize
+	\textbf{GIẢNG VIÊN HƯỚNG DẪN: TS. ĐỖ NHƯ TÀI} \\
+
+	\vspace{0.5cm}
+	\normalsize
+	Thành phố Hồ Chí Minh - 2026
+
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Phân công công việc}
+\phantomsection
+\addcontentsline{toc}{chapter}{Phân công công việc}
+
+\begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.5}
+
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}c|>{\centering\arraybackslash}X|>{\centering\arraybackslash}c|>{\centering\arraybackslash}p{2.2cm}|}
+        \hline
+        \textbf{Thành viên} & \textbf{MSSV} & \textbf{Phần phụ trách} & \textbf{Đóng góp} & \textbf{Chữ ký} \\
+        \hline
+        Nguyễn Trí Sự \newline \textit{(Nhóm trưởng)} & 3123580041 & Dữ liệu, tiền xử lý, PhoBERT và tích hợp bản nộp. & 33,4\% & \\[1.2em]
+        \hline
+        Huỳnh Nhật Thành & 3123580044 & Baseline, BiLSTM và thí nghiệm thay đổi lượng dữ liệu huấn luyện. & 33,3\% & \\[1.2em]
+        \hline
+        Nguyễn Quốc Thuận & 3123580048 & Đánh giá, phân tích lỗi, demo, báo cáo và slide. & 33,3\% & \\[1.2em]
+        \hline
+        \multicolumn{3}{|>{\centering\arraybackslash}c|}{\textbf{Tổng}} & \textbf{100\%} & \\[0.5em]
+        \hline
+    \end{tabularx}
+\end{center}
+
+\chapter*{Lời cảm ơn}
+\phantomsection
+\addcontentsline{toc}{chapter}{Lời cảm ơn}
+
+Chúng em xin chân thành cảm ơn thầy \textbf{TS. Đỗ Như Tài}
+đã giảng dạy và hướng dẫn nhóm trong quá trình thực hiện
+đồ án \textit{Phân loại cảm xúc phản hồi sinh viên tiếng Việt
+trên UIT-VSFC}. Những kiến thức thầy truyền đạt trong học phần
+Học sâu đã giúp chúng em biết cách đặt câu hỏi nghiên cứu,
+thiết kế thí nghiệm và đánh giá kết quả của từng mô hình.
+
+Chúng em xin cảm ơn các tác giả của bộ dữ liệu UIT-VSFC
+và nhóm phát triển PhoBERT đã công bố những tài nguyên
+phục vụ nghiên cứu tiếng Việt. Nhờ có những tài nguyên này,
+nhóm có thể so sánh các phương pháp phân loại trên cùng
+một tập dữ liệu và tìm hiểu vì sao các mô hình còn gặp
+khó khăn khi nhận diện phản hồi trung tính.
+
+Chúng em kính mong nhận được những góp ý của thầy
+để hoàn thiện đồ án và rút kinh nghiệm cho các nghiên cứu
+tiếp theo.
+
+\begin{flushright}
+\textit{Nhóm thực hiện}\\
+\textbf{Nhóm 08}
+\end{flushright}
+
+\clearpage
+
+%-------------------------------------------
+% MỤC LỤC
+%-------------------------------------------
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+
+%===========================================
+% CHƯƠNG 1. GIỚI THIỆU
+%===========================================
+\chapter{Giới thiệu}
+
+\section{Bối cảnh nghiên cứu}
+
+Phản hồi của sinh viên cung cấp thông tin về chất lượng giảng dạy, nội dung môn học và môi trường học tập. Bên cạnh câu hỏi chấm điểm, các phiếu khảo sát thường dành chỗ cho sinh viên trình bày điều họ hài lòng, nêu khó khăn và đề xuất thay đổi. Phần trả lời tự do giúp người đọc hiểu thêm lý do đằng sau một mức điểm.
+
+Khi số lượng phản hồi lớn, việc đọc và tổng hợp từng câu đòi hỏi nhiều thời gian. Một công cụ phân loại cảm xúc có thể hỗ trợ người phụ trách khảo sát sắp xếp phản hồi để đọc lại. Giá trị của công cụ phụ thuộc vào khả năng nhận diện cả những nhóm ý kiến ít xuất hiện.
+
+Phân loại cảm xúc là bài toán kinh điển của xử lý ngôn ngữ tự nhiên, yêu cầu xác định thái độ tích cực, tiêu cực hoặc trung tính của người viết. Với tiếng Anh, cộng đồng nghiên cứu đã có nhiều bộ dữ liệu lớn và các phương pháp đạt độ chính xác cao. Tiếng Việt có nguồn dữ liệu gán nhãn hạn chế hơn và có những đặc điểm gây khó khăn riêng. Trong tiếng Việt, khoảng trắng có thể xuất hiện ngay giữa các âm tiết của cùng một từ. Chẳng hạn, \textit{sinh viên} gồm hai âm tiết nhưng là một đơn vị từ vựng. Văn bản phản hồi lại thường mang tính khẩu ngữ, chứa lỗi chính tả, viết tắt hoặc cách nói giảm nói tránh, khiến các câu trung tính hoặc vừa khen vừa góp ý đặc biệt khó nhận diện.
+
+Đề tài khảo sát bốn cấu hình gồm TF-IDF kết hợp hồi quy logistic, mạng bộ nhớ dài ngắn hai chiều (BiLSTM), BiLSTM có cơ chế chú ý và vector từ fastText, cùng mô hình PhoBERT-base-v2 của VinAI (sau đây gọi tắt là PhoBERT). Nhóm sử dụng bộ dữ liệu UIT-VSFC do Nguyễn và cộng sự công bố tại KSE năm 2018~\cite{uit}. Bộ dữ liệu gồm 16.175 câu phản hồi đã được chia thành tập huấn luyện, tập kiểm định và tập kiểm tra.
+
+\section{Vấn đề nghiên cứu}
+Vấn đề thứ nhất là so sánh các cấu hình trong những điều kiện có thể kiểm soát. Khác biệt về dữ liệu, cách chọn mô hình và thước đo đều có thể ảnh hưởng đến kết quả. Trong thí nghiệm chính, nhóm giữ cố định các tập dữ liệu sau xử lý, sử dụng hạt giống 42 và đánh giá bốn cấu hình trên cùng các câu kiểm tra. Quy tắc chọn cấu hình và điểm dừng được xác định riêng cho từng phương pháp trước khi chấm tập kiểm tra.
+
+Vấn đề thứ hai là sự mất cân bằng của dữ liệu. Phần lớn câu mang cảm xúc tích cực hoặc tiêu cực, còn lớp trung tính chỉ có 167 trên tổng số 3.166 câu của tập kiểm tra, tức khoảng 5,27\%. Một mô hình gần như bỏ qua lớp này vẫn đạt độ chính xác tổng thể cao, nên nghiên cứu cần dùng Macro-F1 và theo dõi riêng F1 của lớp trung tính để đánh giá đúng năng lực thực sự của mô hình.
+
+Vấn đề thứ ba là lựa chọn mô hình khi số câu đã gán nhãn còn hạn chế. Nếu chỉ so sánh trên toàn bộ tập huấn luyện, người nghiên cứu chưa biết chênh lệch giữa các mô hình thay đổi thế nào khi dữ liệu giảm. Với tiếng Việt, cách xác định ranh giới từ cũng có thể ảnh hưởng đến từng mô hình ở mức độ khác nhau. Riêng với PhoBERT, việc giới hạn số tầng được cập nhật đặt ra câu hỏi về mức suy giảm chất lượng khi thu hẹp phạm vi tinh chỉnh.
+
+Vấn đề cuối cùng là độ tin cậy của kết quả. Điểm số có thể thay đổi khi huấn luyện lại hoặc khi đánh giá trên một mẫu câu khác. Nhóm khảo sát hai nguồn biến động này bằng cách lặp lại một số lượt huấn luyện với các hạt giống khác nhau và lấy mẫu bootstrap theo cặp trên tập kiểm tra. Dự đoán được lưu theo mã câu để người đọc có thể tính lại các chỉ số.
+\section{Mục tiêu nghiên cứu}          
+Mục tiêu tổng quát của đề tài là đánh giá các phương pháp phân loại cảm xúc phản hồi sinh viên tiếng Việt trên UIT-VSFC và làm rõ ảnh hưởng của lượng dữ liệu gán nhãn, bước tách từ và phạm vi tinh chỉnh PhoBERT.
+
+Nhóm sử dụng Macro-F1 làm thước đo chính, đồng thời báo cáo độ chính xác và F1 từng lớp. F1 của lớp trung tính được xem xét riêng do lớp này có ít mẫu nhất. Trong thí nghiệm chính, nhóm đánh giá độ ổn định của hồi quy logistic và hai cấu hình BiLSTM qua ba hạt giống.
+
+Nhóm khảo sát đường cong học của BiLSTM và PhoBERT tại bốn mức dữ liệu. Để đánh giá các lựa chọn thiết kế, nhóm lần lượt bỏ từng thành phần của BiLSTM mở rộng, so sánh hai cách xử lý đầu vào tiếng Việt và thay đổi phạm vi tinh chỉnh PhoBERT. Một đối chứng riêng xem xét ảnh hưởng của trọng số lớp trong hàm mất mát.
+
+Cuối cùng, nghiên cứu phân tích lỗi cả định tính lẫn định lượng thông qua việc đọc lại các câu dự đoán sai, ma trận nhầm lẫn và lỗi theo độ dài câu. Nhóm sử dụng ứng dụng web Gradio để minh họa cách BiLSTM và PhoBERT phân loại cùng một phản hồi. Nhóm cũng đóng gói mã nguồn, nhật ký và dự đoán theo mã câu để người đọc có thể tính lại các chỉ số đánh giá trên tập kiểm tra.
+
+\section{Câu hỏi nghiên cứu}
+Ba câu hỏi dưới đây đều sử dụng Macro-F1 trên cùng 3.166 câu kiểm tra chính thức ở hạt giống 42. Mỗi phép so sánh sử dụng cùng các mã câu huấn luyện cho những cấu hình được đối chiếu ở từng mức dữ liệu.
+
+\textbf{Câu hỏi 1.} Chênh lệch Macro-F1 giữa PhoBERT và BiLSTM thay đổi thế nào khi lượng dữ liệu gán nhãn tăng? Với mỗi tỷ lệ $r$ trong bốn mức 10\%, 25\%, 50\% và 100\% của tập huấn luyện sau lọc, gọi $\Delta_r$ là Macro-F1 của PhoBERT trừ Macro-F1 của BiLSTM. Ở ba mức dưới 100\%, nhóm so sánh từng $\Delta_r$ với $\Delta_{100\%}$. Hai mức 10\% và 25\% tương ứng với 1.135 và 2.836 câu, đại diện cho điều kiện ít dữ liệu trong thí nghiệm này.
+
+\textbf{Câu hỏi 2.} Mức thay đổi Macro-F1 khi tách từ tiếng Việt bằng Underthesea khác nhau thế nào giữa PhoBERT và BiLSTM? Với mỗi mô hình, nhóm lấy Macro-F1 trên văn bản đã tách từ trừ Macro-F1 trên văn bản ở mức âm tiết. Sau đó, nhóm so sánh hai mức thay đổi trên cùng mẫu gồm 341 câu huấn luyện và 316 câu kiểm định.
+
+\textbf{Câu hỏi 3.} Khi chỉ cập nhật bốn tầng cuối của bộ mã hóa PhoBERT và đầu phân loại, Macro-F1 giảm bao nhiêu so với tinh chỉnh toàn bộ? Trên cùng mẫu 341 câu huấn luyện, nhóm đối chiếu thêm cấu hình chỉ học đầu phân loại, đồng thời theo dõi F1 trung tính và thời gian huấn luyện.
+
+\section{Giả thuyết nghiên cứu}
+Mỗi giả thuyết gắn với một đại lượng có thể tính từ các dự đoán trên cùng tập kiểm tra. Khoảng tin cậy được ước lượng bằng bootstrap theo cặp như trình bày ở Chương 4.
+
+\textbf{Giả thuyết 1.} Nhóm dự đoán PhoBERT đạt Macro-F1 cao hơn BiLSTM ở cả bốn mức dữ liệu, với khoảng cách lớn nhất ở mức 10\% và thu hẹp dần khi lượng dữ liệu tăng. Để đánh giá lợi thế ở hai mức ít dữ liệu, nhóm xét trực tiếp hai hiệu $\Delta_{10\%}-\Delta_{100\%}$ và $\Delta_{25\%}-\Delta_{100\%}$. Xu hướng giảm ở các giá trị quan sát được và bằng chứng thống kê cho từng chênh lệch được trình bày riêng. Cơ sở của dự đoán này là PhoBERT có thể tận dụng biểu diễn đã học từ văn bản chưa gán nhãn, trong khi BiLSTM cơ bản học biểu diễn từ dữ liệu của tác vụ.
+
+\textbf{Giả thuyết 2.} Tách từ giúp PhoBERT cải thiện Macro-F1 nhiều hơn BiLSTM do PhoBERT đã được tiền huấn luyện trên văn bản tách từ. Gọi $G_{\mathrm{Pho}}$ và $G_{\mathrm{Bi}}$ là mức thay đổi của từng mô hình khi bổ sung bước tách từ. Đại lượng cần đánh giá là $G_{\mathrm{Pho}}-G_{\mathrm{Bi}}$. Khoảng tin cậy 95\% nằm hoàn toàn trên 0 ủng hộ giả thuyết. Nếu khoảng này chứa 0, dữ liệu chưa đủ để xác định mô hình nào hưởng lợi nhiều hơn.
+
+\textbf{Giả thuyết 3.} Khi chỉ cập nhật bốn tầng cuối và đầu phân loại, mức giảm Macro-F1 so với tinh chỉnh toàn bộ không vượt quá 0,01. Nhóm lấy Macro-F1 của cấu hình toàn bộ trừ Macro-F1 của cấu hình bốn tầng. Nếu cận dưới của khoảng tin cậy 95\% cao hơn 0,01, kết quả bác bỏ giả thuyết. Nếu cận trên không vượt quá 0,01, kết quả ủng hộ giả thuyết. Trong các trường hợp còn lại, bằng chứng chưa đủ để kết luận. F1 trung tính và thời gian học là hai chỉ số bổ sung.
+
+\section{Đầu vào và đầu ra của hệ thống}
+Hệ thống nhận một câu phản hồi tiếng Việt và gán cho câu đúng một nhãn cảm xúc. Bốn cấu hình sử dụng cùng quy ước về nhãn và thứ tự đầu ra.
+
+\subsection{Dữ liệu đầu vào}
+Đầu vào là một câu phản hồi bằng tiếng Việt ở dạng văn bản. Trong thực nghiệm, mỗi câu có một nhãn tham chiếu và một mã dòng trong tập gốc. Tập kiểm tra giữ nguyên 3.166 câu với mã dòng từ 0 đến 3.165. Trong ứng dụng Gradio, người dùng có thể nhập một câu mới hoặc chọn một trong ba câu mẫu. Ứng dụng từ chối chuỗi rỗng, chuỗi chỉ gồm khoảng trắng và văn bản dài hơn 5.000 ký tự.
+
+Nhóm chuẩn hóa văn bản về Unicode NFC, chuyển sang chữ thường và thu gọn khoảng trắng. Các chữ cái lặp từ ba lần liên tiếp trở lên được rút về hai lần. Nhóm thay các mã ẩn danh dạng \texttt{wzjwz} kèm chữ số bằng một ký hiệu chung. Khi lọc các câu trùng giữa các tập theo quy tắc ở Mục~\ref{sec:split}, nhóm ưu tiên giữ tập kiểm tra, sau đó đến tập kiểm định và cuối cùng là tập huấn luyện. Sau lọc, tập huấn luyện còn 11.346 câu và tập kiểm định còn 1.576 câu.
+
+Từ văn bản đã chuẩn hóa, mô hình cơ sở trích xuất đặc trưng TF-IDF của từ đơn và cặp từ liền kề. BiLSTM nhận chuỗi chỉ số tra theo từ vựng của tập huấn luyện, với một chỉ số riêng cho từ ngoài từ vựng. PhoBERT sử dụng bộ mã hóa đơn vị con BPE đi kèm mô hình. Trong đối chứng tách từ, hai phiên bản văn bản giữ nguyên mã và thứ tự câu. PhoBERT vẫn áp dụng BPE ở cả hai điều kiện.
+
+Trong 3.166 câu kiểm tra chỉ có 167 câu trung tính. Nhóm giữ nguyên phân bố này khi đánh giá. Khi khảo sát ảnh hưởng của lượng dữ liệu, nhóm lấy mẫu theo từng lớp trong tập huấn luyện. Các tập con nhỏ hơn nằm trọn trong các tập lớn hơn.
+
+\subsection{Kết quả đầu ra}
+Với mỗi câu đầu vào, mô hình trả về một vector gồm ba xác suất tương ứng lần lượt với ba nhãn tiêu cực, trung tính và tích cực. Ba giá trị này nằm trong khoảng từ không đến một và có tổng bằng một, được tính bằng hàm softmax trên điểm số thô của đầu phân loại. Nhãn dự đoán cuối cùng là nhãn có xác suất lớn nhất. Giao diện hiển thị kết quả của BiLSTM và PhoBERT trong hai cột đặt cạnh nhau. Mỗi cột cho biết nhãn dự đoán và xác suất của cả ba lớp đối với cùng một câu. Cần lưu ý rằng đây là xác suất softmax chưa được hiệu chỉnh, nên con số có thể cao hơn hoặc thấp hơn độ tin cậy thực sự, và với các câu mang ý kiến trái chiều thì người đọc vẫn nên xem lại toàn bộ câu.
+
+Với mỗi cấu hình và hạt giống, nhóm lưu nhãn dự đoán và nhãn tham chiếu theo mã câu. Các tệp này cho phép tính lại điểm số, lập ma trận nhầm lẫn và ước lượng khoảng tin cậy cho chênh lệch Macro-F1. Nhật ký ghi mã băm của trọng số và tệp dự đoán để hỗ trợ kiểm tra tính toàn vẹn của các tệp.
+
+\section{Đóng góp của đề tài}
+Đề tài cung cấp kết quả so sánh bốn cấu hình trên cùng 3.166 câu kiểm tra của UIT-VSFC. Ở hạt giống 42, PhoBERT đạt Macro-F1 cao nhất với 0,8385, so với 0,7697 của BiLSTM cơ bản. Việc theo dõi riêng lớp trung tính cho thấy chênh lệch về khả năng nhận diện lớp ít gặp giữa các cấu hình.
+
+Nhóm định lượng mức thay đổi của chênh lệch Macro-F1 giữa PhoBERT và BiLSTM theo lượng dữ liệu gán nhãn. Với đối chứng tách từ, nhóm so sánh trực tiếp mức cải thiện của hai mô hình. Với đối chứng về phạm vi tinh chỉnh, nhóm đánh giá mức suy giảm so với ngưỡng đã xác định trong giao thức.
+
+Nhóm công bố các dự đoán theo mã câu, nhật ký thực nghiệm và mã nguồn tính điểm để người đọc có thể kiểm tra kết quả. Ứng dụng Gradio cho phép đối chiếu trực tiếp dự đoán của hai mô hình trên cùng một phản hồi.
+
+\section{Phạm vi nghiên cứu}
+Đề tài sử dụng các tập dữ liệu có sẵn của UIT-VSFC. Kết quả phản ánh đặc điểm của bộ dữ liệu này. Khả năng áp dụng cho phản hồi của sinh viên ở trường khác, học kỳ khác hoặc cho các loại văn bản khác cần được đánh giá riêng.
+
+Về bài toán, đề tài tập trung vào phân loại cảm xúc ở mức câu với ba nhãn là tiêu cực, trung tính và tích cực. Mỗi câu được gán đúng một nhãn, nên các trường hợp một câu chứa nhiều cảm xúc đối lập được xem như một dạng câu khó cần phân tích lỗi, chứ không được xử lý bằng bài toán phân loại đa nhãn. Đề tài không xét việc phân loại chủ đề phản hồi, không nhận diện khía cạnh được nhắc đến và không trích xuất lý do của cảm xúc, dù các hướng này có giá trị đối với nhà trường.
+
+Phạm vi mô hình gồm TF-IDF kết hợp hồi quy logistic, BiLSTM cơ bản, BiLSTM có chú ý và fastText, cùng PhoBERT-base-v2. Đối chứng về tách từ chỉ sử dụng Underthesea. Kết quả có thể thay đổi nếu sử dụng công cụ khác.
+
+Trong E1, hồi quy logistic và hai cấu hình BiLSTM được đánh giá với các hạt giống 42, 43 và 44. PhoBERT chỉ được đánh giá ở hạt giống 42. Các đối chứng E2, E3 và E4 dùng hạt giống 42. E4 lần lượt sử dụng 1.135, 2.836, 5.673 và 11.346 câu huấn luyện. Đối chứng tách từ giữa hai họ mô hình và thí nghiệm về phạm vi tinh chỉnh dùng 341 câu huấn luyện và 316 câu kiểm định. Các đối chứng loại bỏ từng thành phần của BiLSTM mở rộng dùng toàn bộ tập huấn luyện sau lọc.
+
+Hồi quy logistic được huấn luyện trên CPU. Lượt PhoBERT toàn tập ở hạt giống 42 chạy trên GPU qua CUDA trong Google Colab, sử dụng BF16 và giới hạn đầu vào ở 64 token. Các khoảng bootstrap phản ánh biến động do lấy mẫu câu kiểm tra khi giữ cố định mô hình đã học. Giao diện chỉ nhằm mục đích minh họa, chưa được đánh giá trong quy trình khảo sát thực tế của một trường đại học.
+
+%===========================================
+% CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ NGHIÊN CỨU LIÊN QUAN
+%===========================================
+\chapter{Cơ sở lý thuyết và nghiên cứu liên quan}
+
+\section{Các kiến trúc học sâu liên quan}
+Trong bài toán phân loại cảm xúc ở mức câu, mô hình gán một nhãn cho một chuỗi đơn vị ngôn ngữ. Các phương pháp truyền thống giải bài toán này bằng đặc trưng do con người thiết kế, còn học sâu để mô hình tự học biểu diễn từ dữ liệu. Bước đầu tiên của hầu hết kiến trúc học sâu cho văn bản là biến mỗi đơn vị thành một vector thực có số chiều nhỏ, gọi là vector nhúng, sao cho các đơn vị có nghĩa gần nhau nằm gần nhau trong không gian vector. Vector nhúng có thể được khởi tạo ngẫu nhiên rồi học cùng mô hình, hoặc lấy từ các vector huấn luyện sẵn trên kho văn bản lớn. Mô hình fastText do Bojanowski và cộng sự đề xuất năm 2017~\cite{bojan} thuộc nhóm thứ hai và có ưu điểm riêng là biểu diễn mỗi từ qua tập các chuỗi ký tự con của nó. Trong đồ án, nhóm chỉ nạp các vector 300 chiều có sẵn trong tệp \texttt{cc.vi.300.vec.gz}~\cite{fasttext} khớp với từ vựng huấn luyện. Các vector này được cập nhật trong quá trình học. Khi suy luận, từ ngoài từ vựng nhận chỉ số dành cho từ lạ. Hệ thống không tạo vector mới từ các chuỗi ký tự con tại bước này.
+
+Mạng nơ-ron hồi quy là kiến trúc tự nhiên để xử lý chuỗi. Tại mỗi bước, mạng cập nhật một trạng thái ẩn dựa trên đầu vào hiện tại và trạng thái ẩn của bước trước, nên trạng thái ẩn đóng vai trò bộ nhớ về phần câu đã đọc. Tuy nhiên, khi chuỗi dài, gradient truyền ngược qua nhiều bước dễ suy giảm hoặc bùng nổ, khiến mạng khó học các phụ thuộc xa, điều Bengio và cộng sự đã chỉ ra từ năm 1994~\cite{bengio}. Hochreiter và Schmidhuber đề xuất LSTM năm 1997~\cite{lstm} để cải thiện khả năng lưu giữ thông tin qua nhiều bước thời gian. Gers và cộng sự sau đó bổ sung cổng quên trong công trình công bố năm 2000~\cite{gers}. Các phương trình dưới đây mô tả dạng LSTM có ba cổng. Tại bước $t$, với đầu vào $x_t$ và trạng thái ẩn trước đó $h_{t-1}$, mạng tính cổng quên $f_t$ quyết định giữ lại bao nhiêu ô nhớ cũ, cổng vào $i_t$ quyết định ghi bao nhiêu thông tin mới và cổng ra $o_t$ quyết định phần nào của ô nhớ được đưa ra ngoài:
+\begin{equation}
+\begin{aligned}
+f_t &= \sigma\!\left(W_f x_t + U_f h_{t-1} + b_f\right)\\
+i_t &= \sigma\!\left(W_i x_t + U_i h_{t-1} + b_i\right)\\
+o_t &= \sigma\!\left(W_o x_t + U_o h_{t-1} + b_o\right)
+\end{aligned}
+\tag{2.1}
+\end{equation}
+Ô nhớ $c_t$ và trạng thái ẩn $h_t$ sau đó được cập nhật theo:
+\begin{equation}
+\begin{aligned}
+\tilde{c}_t &= \tanh\!\left(W_c x_t + U_c h_{t-1} + b_c\right)\\
+c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t\\
+h_t &= o_t \odot \tanh\left(c_t\right)
+\end{aligned}
+\tag{2.2}
+\end{equation}
+Trong đó $\sigma$ là hàm sigmoid, $\odot$ là phép nhân từng phần tử, còn $W$, $U$ và $b$ là các tham số học được. Điểm mấu chốt nằm ở phép cộng trong dòng thứ hai của công thức 2.2. Vì ô nhớ được cập nhật theo kiểu cộng, thông tin và gradient có thể đi qua nhiều bước mà ít bị suy giảm.
+
+Với phân loại cảm xúc, ngữ cảnh ở cả hai phía của một từ đều quan trọng. Từ \textit{không} đứng trước một tính từ có thể đảo ngược sắc thái, còn một mệnh đề góp ý ở cuối câu có thể làm đổi cách hiểu cả câu. Mạng bộ nhớ dài ngắn hai chiều, dựa trên ý tưởng mạng hồi quy hai chiều của Schuster và Paliwal năm 1997~\cite{birnn}, giải quyết bằng cách chạy hai mạng theo hai hướng ngược nhau rồi nối trạng thái ẩn của chúng tại từng vị trí:
+\begin{equation}
+h_t = \left[\overrightarrow{h_t}\,;\,\overleftarrow{h_t}\right]
+\tag{2.3}
+\end{equation}
+Biểu diễn tại mỗi vị trí vì thế chứa ngữ cảnh từ cả hai phía. Trong mỗi chiều, trạng thái ẩn vẫn được tính tuần tự. Ở cấu hình BiLSTM cơ bản, nhóm học vector nhúng từ đầu và lấy giá trị lớn nhất theo thời gian trên từng chiều của trạng thái ẩn, sau khi loại các vị trí đệm.
+
+Một lựa chọn khác là tổng hợp các trạng thái ẩn bằng cơ chế chú ý~\cite{bah,yang}. Trong dạng sử dụng vector ngữ cảnh $u$, mô hình biến đổi trạng thái ẩn $h_t$ thành $u_t$ rồi tính điểm bằng tích vô hướng với $u$. Với $T$ là số vị trí hợp lệ của câu, các trọng số $\alpha_t$ và biểu diễn câu $s$ được tính như sau.
+\begin{equation}
+u_t = \tanh\!\left(W_a h_t + b_a\right),\qquad
+\alpha_t = \frac{\exp\!\left(u_t^{\top} u\right)}{\sum_{j=1}^{T}\exp\!\left(u_j^{\top} u\right)},\qquad
+s = \sum_{t=1}^{T}\alpha_t h_t
+\tag{2.4}
+\end{equation}
+Công thức (2.4) minh họa cách gộp thông tin bằng vector ngữ cảnh trong nghiên cứu phân loại văn bản của Yang và cộng sự năm 2016~\cite{yang}. Trong cấu hình thực nghiệm ở Mục~\ref{sec:architecture}, nhóm dùng điểm tuyến tính $e_t = w_a^\top h_t + b_a$ thay cho $u_t^\top u$. Mô hình chỉ chuẩn hóa các điểm tại vị trí hợp lệ bằng softmax rồi tính tổng có trọng số như trên. Trọng số chú ý mô tả cách gộp thông tin và chưa đủ để xác định nguyên nhân của một dự đoán.
+
+Kiến trúc Transformer do Vaswani và cộng sự đề xuất năm 2017~\cite{vas} sử dụng cơ chế tự chú ý để mô hình hóa quan hệ giữa các vị trí trong chuỗi. Với mỗi vị trí, mô hình tạo ba vector gọi là truy vấn $Q$, khóa $K$ và giá trị $V$. Mức liên quan giữa hai vị trí được tính bằng tích vô hướng của truy vấn với khóa, chia cho căn bậc hai của số chiều khóa $d_k$ để tránh softmax bị bão hòa, rồi dùng kết quả làm trọng số để cộng các vector giá trị:
+\begin{equation}
+\mathrm{Attention}\left(Q,K,V\right) = \mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+\tag{2.5}
+\end{equation}
+Cơ chế này chạy song song trên nhiều đầu chú ý, mỗi đầu có thể học một kiểu quan hệ khác nhau, và thông tin vị trí được thêm vào bằng mã hóa vị trí. Mọi từ trong câu có thể tương tác trực tiếp với nhau chỉ trong một bước, và việc tính toán song song hóa tốt hơn nhiều so với mạng hồi quy. Chính các tính chất này làm Transformer trở thành nền tảng của các mô hình ngôn ngữ tiền huấn luyện sẽ trình bày ở mục 2.3.
+
+Với $K=3$ lớp, gọi $z_{i,k}$ là điểm số của lớp $k$ ứng với câu $i$ và $y_i$ là nhãn thật, với $k,y_i\in\{0,1,2\}$. Hàm softmax chuyển các điểm số thành xác suất $p_{i,k}$. Khi sử dụng trọng số lớp, entropy chéo trung bình trên một lô mẫu $B$ được tính như sau.
+\begin{equation}
+p_{i,k}=\frac{\exp(z_{i,k})}{\sum_{j=0}^{K-1}\exp(z_{i,j})},\quad
+\mathcal{L}_B=-\frac{\sum_{i\in B}w_{y_i}\log p_{i,y_i}}{\sum_{i\in B}w_{y_i}},\quad
+w_c = \frac{N}{K\,N_c}
+\tag{2.6}
+\end{equation}
+Ở đây $N$ là số mẫu huấn luyện của lượt đang xét và $N_c$ là số mẫu thuộc lớp $c$ trong tập đó. Với 5.322 câu tiêu cực, 455 câu trung tính và 5.569 câu tích cực, trọng số tương ứng xấp xỉ 0,711, 8,312 và 0,679. Khi $B$ gồm toàn bộ tập huấn luyện, tổng trọng số ở mẫu số bằng $N$. Khi bỏ trọng số lớp, nhóm đặt mọi $w_c=1$.
+
+Nhóm tối ưu hồi quy logistic bằng L-BFGS, hai biến thể BiLSTM bằng Adam~\cite{adam} và PhoBERT bằng AdamW~\cite{adamw}. Hai mạng BiLSTM trong E1 được dừng sớm theo Macro-F1 kiểm định. PhoBERT toàn tập được huấn luyện đủ ba epoch và chọn checkpoint có Macro-F1 kiểm định cao nhất. Trên mẫu 341 câu, nhóm dùng epoch thứ ba cho tất cả cấu hình.
+
+\section{Các phương pháp đối chứng}
+Hồi quy logistic cung cấp mốc so sánh dựa trên các đặc trưng từ vựng. Hai cấu hình BiLSTM cho phép khảo sát biểu diễn theo chuỗi và ảnh hưởng của cơ chế chú ý cùng vector từ huấn luyện trước.
+
+Mốc đối chứng đầu tiên là TF-IDF kết hợp hồi quy logistic. TF-IDF~\cite{idf} biểu diễn mỗi câu thành một vector thưa, trong đó trọng số của từ $t$ trong câu $d$ bằng tần suất của từ trong câu nhân với độ hiếm của từ trên toàn tập $N$ câu:
+\begin{equation}
+\mathrm{tfidf}\left(t,d\right) = \mathrm{tf}\left(t,d\right)\cdot\left[\ln\frac{1+N}{1+\mathrm{df}\left(t\right)} + 1\right]
+\tag{2.7}
+\end{equation}
+Trong đó $\mathrm{tf}(t,d)$ là số lần đặc trưng $t$ xuất hiện trong câu $d$, còn $\mathrm{df}(t)$ là số câu huấn luyện chứa đặc trưng đó. Nhóm sử dụng \texttt{TfidfVectorizer} của scikit-learn~\cite{tools} để trích xuất đặc trưng từ đơn và cặp từ liền kề, làm mượt IDF theo công thức (2.7) và chuẩn hóa từng vector theo chuẩn L2. Trên toàn bộ tập huấn luyện sau lọc, số đặc trưng là 39.031.
+
+Vector này được đưa vào hồi quy logistic đa lớp, về bản chất là một lớp tuyến tính theo sau bởi softmax:
+\begin{equation}
+P\left(y=k\mid x\right) = \frac{\exp\!\left(w_k^{\top}x + b_k\right)}{\sum_{j=0}^{K-1}\exp\!\left(w_j^{\top}x + b_j\right)}
+\tag{2.8}
+\end{equation}
+Với 39.031 đặc trưng và ba lớp, mô hình có $3\times39\,031+3=117\,096$ tham số, kể cả ba hệ số chệch. Trong PyTorch, nhóm tối ưu tổng của entropy chéo trung bình có trọng số theo công thức (2.6) trên toàn bộ tập huấn luyện và số hạng điều chuẩn $\lVert W\rVert_F^2/(2CN)$, với $W$ là ma trận trọng số của lớp tuyến tính. Ba lượt chạy cho cùng Macro-F1 trên tập kiểm tra. Đặc trưng cặp từ giữ được một phần trật tự cục bộ nhưng khó biểu diễn quan hệ giữa các từ ở xa nhau hoặc giữa hai vế trái chiều.
+
+BiLSTM cơ bản có khoảng 2,28 triệu tham số và học các vector nhúng từ đầu. BiLSTM mở rộng kết hợp cơ chế chú ý với vector khởi tạo từ fastText. Nhóm đánh giá từng thành phần bằng cách lần lượt loại bỏ nó khỏi cấu hình mở rộng. Khi so sánh BiLSTM cơ bản với PhoBERT, chênh lệch phản ánh hiệu quả của hai cấu hình hoàn chỉnh. Hai cấu hình khác nhau đồng thời về kiến trúc, quy mô tham số, cách mã hóa đầu vào và quá trình tiền huấn luyện, nên phép so sánh này chưa tách riêng được tác động của tiền huấn luyện.
+
+Quy tắc chọn mô hình phụ thuộc vào phương pháp. Với hồi quy logistic, nhóm chọn $C$ theo Macro-F1 kiểm định trung bình trên ba hạt giống. Với mỗi biến thể BiLSTM, nhóm thử ba cấu hình ở hạt giống 42 rồi dùng lại cấu hình đã chọn khi thay đổi hạt giống. PhoBERT sử dụng bộ siêu tham số cố định. Các phương pháp dùng chung tập kiểm tra và các độ đo. Nhóm nêu rõ sự khác biệt về ngân sách dò cấu hình để người đọc có thể đánh giá tính công bằng của phép so sánh~\cite{dodge}.
+
+\section{Mô hình tiền huấn luyện và chiến lược tinh chỉnh}
+Học chuyển giao đã thay đổi cách tiếp cận hầu hết bài toán xử lý ngôn ngữ. Thay vì huấn luyện từ đầu cho từng tác vụ, mô hình trước tiên được huấn luyện tự giám sát trên lượng văn bản không nhãn rất lớn, rồi mới được tinh chỉnh bằng một lượng dữ liệu có nhãn nhỏ cho tác vụ cụ thể. Các bước tiến đáng kể gồm ELMo của Peters và cộng sự năm 2018~\cite{elmo}, dùng biểu diễn từ phụ thuộc ngữ cảnh lấy từ mạng bộ nhớ dài ngắn hai chiều, và ULMFiT của Howard và Ruder năm 2018~\cite{ulm}, cho thấy tinh chỉnh một mô hình ngôn ngữ có thể đạt chất lượng của huấn luyện từ đầu với lượng dữ liệu có nhãn nhỏ hơn rất nhiều. BERT của Devlin và cộng sự năm 2019~\cite{bert} là cột mốc tiếp theo. Mô hình là bộ mã hóa Transformer hai chiều, được huấn luyện bằng nhiệm vụ che một số từ ngẫu nhiên và yêu cầu đoán lại từ phần câu còn lại, nên biểu diễn của mỗi từ phụ thuộc vào cả ngữ cảnh hai phía. Khi dùng cho phân loại, biểu diễn của token đặc biệt đứng đầu câu được đưa qua một đầu phân loại nhỏ, rồi toàn bộ mô hình được tinh chỉnh với tốc độ học rất thấp. RoBERTa của Liu và cộng sự năm 2019~\cite{rob} cải tiến công thức này bằng cách bỏ nhiệm vụ dự đoán câu kế tiếp, che từ động ở từng lượt huấn luyện, dùng lô lớn hơn và huấn luyện trên nhiều dữ liệu hơn.
+
+PhoBERT do Nguyen và Nguyen công bố năm 2020 trong tuyển tập Findings of EMNLP~\cite{phobert} là mô hình đơn ngữ cho tiếng Việt, huấn luyện theo công thức của RoBERTa. Phiên bản base có mười hai tầng Transformer, chiều ẩn bảy trăm sáu mươi tám, mười hai đầu chú ý và khoảng 135 triệu tham số. Mô hình dùng bộ mã hóa BPE theo Sennrich và cộng sự năm 2016~\cite{bpe}, cho phép biểu diễn nhiều từ hiếm bằng các đơn vị con. Một đặc điểm cần chú ý là PhoBERT được huấn luyện trên văn bản đã tách từ, nên đầu vào mong đợi là câu mà các âm tiết thuộc cùng một từ đã được nối với nhau. Công bố gốc cho thấy PhoBERT vượt các mô hình đa ngữ trên bốn tác vụ gồm gán nhãn từ loại, phân tích phụ thuộc, nhận diện thực thể và suy luận ngôn ngữ tự nhiên. Nhóm sử dụng trọng số khởi tạo \texttt{vinai/phobert-base-v2}~\cite{weights} và tinh chỉnh cho ba nhãn cảm xúc của UIT-VSFC.
+
+XLM-R của Conneau và cộng sự năm 2020~\cite{xlm} là mô hình đa ngữ được tiền huấn luyện trên 100 ngôn ngữ, trong đó có tiếng Việt. ViSoBERT của Nguyen và cộng sự năm 2023~\cite{viso} tập trung vào văn bản mạng xã hội tiếng Việt. Hai mô hình này cung cấp bối cảnh cho việc lựa chọn mô hình ngôn ngữ và nằm ngoài phạm vi so sánh thực nghiệm của đề tài.
+
+Cách tinh chỉnh là một quyết định thiết kế quan trọng. Phương án tinh chỉnh toàn bộ cho phép cập nhật cả bộ mã hóa và đầu phân loại. Việc giảm số tham số cần học có thể giảm nhu cầu lưu trạng thái của bộ tối ưu, còn thời gian huấn luyện cần được đo trực tiếp. Phương án một phần đóng băng các tầng thấp và chỉ cập nhật một số tầng cuối và đầu phân loại. Phương án nhẹ nhất chỉ huấn luyện đầu phân loại trên biểu diễn cố định. Trong PhoBERT, đầu phân loại gồm một lớp kết nối đầy đủ và một lớp tuyến tính đầu ra với 592.899 tham số, còn bốn tầng cuối cộng đầu phân loại có 28.944.387 tham số, tức chỉ khoảng một phần năm tổng số. Cơ sở lý thuyết cho phương án một phần đến từ các nghiên cứu phân tích tầng. Yosinski và cộng sự năm 2014~\cite{yos} cho thấy, trong các thí nghiệm về thị giác máy tính, các tầng thấp của mạng học các đặc trưng chung dễ chuyển giao, còn tầng cao mang tính đặc thù tác vụ. Với BERT, Jawahar và cộng sự năm 2019 cùng Tenney và cộng sự năm 2019~\cite{jaw,ten} chỉ ra rằng các tầng thấp chứa thông tin bề mặt, tầng giữa chứa thông tin cú pháp và tầng cao chứa thông tin ngữ nghĩa. Sun và cộng sự năm 2019 cùng Peters và cộng sự năm 2019~\cite{sun,peter} khảo sát cách tinh chỉnh BERT cho phân loại và việc nên tinh chỉnh hay giữ nguyên bộ mã hóa. Dựa trên các kết quả đó, giả định hợp lý là chỉ cần điều chỉnh các tầng gần đầu ra, một giả định mà nghiên cứu này kiểm tra trực tiếp trên dữ liệu tiếng Việt.
+
+Một vấn đề kỹ thuật khác là mất cân bằng lớp. Khi một lớp chỉ chiếm vài phần trăm dữ liệu, mô hình tối ưu entropy chéo thông thường có xu hướng thiên về các lớp lớn, vì bỏ qua lớp nhỏ chỉ làm mất mát tăng rất ít. Cách khắc phục phổ biến là nhân mỗi mẫu với trọng số tỷ lệ nghịch với tần số lớp của nó, khiến lỗi trên lớp thiểu số được tính nặng hơn. Đổi lại, trọng số lớn có thể làm tăng cảnh báo nhầm ở lớp đó, nên hiệu quả của kỹ thuật này phải được đánh giá bằng thước đo cân bằng như Macro-F1 chứ không bằng độ chính xác tổng thể.
+
+\section{Các nghiên cứu liên quan}
+
+Công trình của Kiet Van Nguyen và cộng sự về UIT-VSFC đề cập đến cả phân loại chủ đề và phân loại cảm xúc của phản hồi sinh viên \cite{uit}. Các câu cùng nói về giảng viên có thể mang những sắc thái khác nhau, nên dự đoán đúng chủ đề chưa đủ để suy ra cảm xúc. Việc bộ dữ liệu có sẵn nhãn và cách chia tập giúp nhóm so sánh các phương pháp trên cùng những câu kiểm tra. Tuy nhiên, hai nghiên cứu cùng dùng UIT-VSFC vẫn có thể cho điểm khác nhau nếu khác cách lọc dữ liệu, thước đo hoặc quy tắc chọn điểm dừng. Vì lý do đó, các kết luận định lượng trong báo cáo dựa trên các lượt chạy trong cùng giao thức.
+
+Trên chính UIT-VSFC, Vu Duc Nguyen và cộng sự đã khảo sát các biến thể LSTM cho phân loại cảm xúc~\cite{lstmvariants}. Đây là đối chứng gần với đề tài cả về loại văn bản lẫn kiến trúc. Nghiên cứu hiện tại mở rộng câu hỏi sang mức thay đổi của khoảng cách giữa mạng hồi quy và mô hình tiền huấn luyện theo số câu được gán nhãn.
+
+Đối với tiếng Việt, PhoBERT cho thấy giá trị của việc học biểu diễn ngôn ngữ trên văn bản đã tách từ trước khi chuyển sang tác vụ có nhãn \cite{phobert,weights}. Các tác vụ trong công bố gốc khác với phân loại phản hồi sinh viên. Điều cần kiểm tra ở đây là biểu diễn đã học giúp ích bao nhiêu khi tập gán nhãn chỉ còn khoảng một nghìn câu và liệu lợi ích ấy có đến được lớp trung tính. Ở hướng biểu diễn từ, các vector fastText tiếng Việt của Grave và cộng sự cung cấp một cách đưa thông tin từ văn bản ngoài vào BiLSTM \cite{fasttext}. Khi đưa cả hai hướng vào cùng phép so sánh, nhóm so sánh hai cách tận dụng dữ liệu ngoài. Chênh lệch quan sát được còn chịu ảnh hưởng của kiến trúc và quy mô mô hình.
+
+\section{Lý do lựa chọn giải pháp}
+Hồi quy logistic được chọn làm mốc vì nhiều câu phản hồi chứa tín hiệu từ vựng trực tiếp, chẳng hạn một cụm khen hoặc một cụm phủ định. BiLSTM cho phép kiểm tra liệu đọc câu theo hai chiều có giúp ích ngoài các tín hiệu đó hay không. Biến thể có chú ý và fastText cho phép đánh giá riêng việc học trọng số theo vị trí và việc khởi tạo vector từ bằng tri thức bên ngoài. PhoBERT đại diện cho phương án có nhiều tham số hơn nhưng đã tiếp xúc với một lượng lớn tiếng Việt trước khi học các nhãn cảm xúc. Bốn lựa chọn tương ứng với những quyết định mà một đơn vị triển khai thực sự phải cân nhắc về dữ liệu, thời gian học và khả năng nhận diện lớp ít gặp.
+
+Để các quyết định này có thể kiểm chứng, nhóm cố định tập kiểm tra, lưu từng dự đoán theo mã câu và dùng Macro-F1 làm tiêu chí so sánh chính. Đặc biệt, khi đánh giá tách từ, nhóm đo mức thay đổi bên trong từng họ mô hình trước rồi mới so sánh hai mức thay đổi. Cách thiết kế đó tránh quy toàn bộ chênh lệch giữa PhoBERT và BiLSTM cho một bước tiền xử lý.
+
+%===========================================
+% CHƯƠNG 3. DỮ LIỆU VÀ PHƯƠNG PHÁP
+%===========================================
+\chapter{Dữ liệu và phương pháp}
+
+\section{Mô tả tập dữ liệu}
+Dữ liệu UIT-VSFC gồm các phản hồi tiếng Việt của sinh viên, được công bố kèm nhãn cảm xúc và chủ đề \cite{uit,card}. Đề tài dùng trường câu làm đầu vào và trường cảm xúc làm nhãn đích. Ba giá trị 0, 1 và 2 lần lượt biểu thị tiêu cực, trung tính và tích cực. Trường chủ đề không tham gia huấn luyện. Mỗi câu được nhận diện bằng tên tập và số thứ tự dòng bắt đầu từ 0 ở tập gốc. Nhờ giữ nguyên mã này sau tiền xử lý, một ô trong ma trận nhầm lẫn có thể được truy ngược tới từng phản hồi cụ thể.
+
+\section{Phân tích dữ liệu khám phá}
+Tập huấn luyện gốc có 11.426 câu. Trung vị độ dài là 11 đơn vị cách nhau bằng khoảng trắng và phân vị thứ 99 là 52 đơn vị. Cách đếm này phản ánh độ dài văn bản thô, còn độ dài chuỗi mô hình thực sự nhận phụ thuộc phép tách từ hoặc bộ mã hóa BPE. Về phân bố nhãn, sau lọc chỉ còn 455 câu trung tính trong 11.346 câu huấn luyện, tương ứng 4,01\%. Trong tập kiểm tra, tỷ lệ này là 5,27\%. Bởi vậy, độ chính xác trên toàn tập cần được đọc cùng F1 từng lớp.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{hinh/phan_bo_train.png}
+\caption{Phân bố nhãn và độ dài trên tập huấn luyện sau lọc.}\end{figure}
+
+\section{Tiền xử lý dữ liệu}
+Mỗi câu được đưa về Unicode NFC, chuyển sang chữ thường và thu gọn các khoảng trắng. Dãy ký tự chữ lặp từ ba lần trở lên được rút xuống còn hai để hạn chế việc tạo thêm nhiều dạng từ chỉ do cách viết kéo dài. Nhóm giữ dấu tiếng Việt và không loại bỏ đại trà các từ chức năng, bởi một từ ngắn như “không” có thể đảo sắc thái của cả cụm.
+
+Trong tập huấn luyện gốc có 249 câu chứa chuỗi chữ và số. Trong đó 210 câu có mã ẩn danh dạng \texttt{wzjwz} theo sau bởi chữ số. Nhóm chỉ thay mã khớp trọn từ bằng \texttt{mawzjwz}. Còn 40 câu chứa chuỗi chữ và số khác sau thao tác này. Một câu có thể chứa cả mã ẩn danh lẫn một chuỗi khác nên hai số đếm có thể giao nhau. Cách thay có chọn lọc cho phép giữ những ký hiệu còn mang nghĩa trong phản hồi. Từ câu chuẩn hóa, nhóm lưu thêm phiên bản tách từ bằng Underthesea \cite{under}. Hai phiên bản dùng chung mã dòng để phục vụ đối chứng E2.
+
+\section{Phân chia tập dữ liệu}\label{sec:split}
+Nhóm dùng ba tập do tác giả công bố. Để kiểm tra giao nhau giữa các tập, mỗi câu được đối sánh theo ba biểu diễn gồm câu gốc, câu chuẩn hóa và câu tách từ, sau khi chuyển chữ thường, bỏ dấu câu và thu gọn khoảng trắng. Quy tắc ưu tiên giữ tập kiểm tra, tiếp đến tập kiểm định và cuối cùng là tập huấn luyện. Nhóm loại một dòng ở tập ưu tiên thấp hơn nếu ít nhất một khóa khác rỗng của dòng đó trùng với khóa cùng loại ở tập ưu tiên cao hơn. Các khóa được đối chiếu giữa các tập, không dùng để gộp các dòng trong cùng một tập. Phép đối sánh này xử lý trùng theo văn bản và vẫn có thể bỏ qua hai câu khác chữ nhưng diễn đạt cùng ý.
+
+\begin{table}[htbp]\centering\caption{Kích thước các tập và số câu của từng nhãn sau lọc.}\small
+\begin{tabular}{lrrrrrr}\toprule
+Tập & Ban đầu & Loại & Còn lại & Tiêu cực & Trung tính & Tích cực\\\midrule
+Huấn luyện & 11.426 & 80 & 11.346 & 5.322 & 455 & 5.569\\
+Kiểm định & 1.583 & 7 & 1.576 & 705 & 73 & 798\\
+Kiểm tra & 3.166 & 0 & 3.166 & 1.409 & 167 & 1.590\\\bottomrule
+\end{tabular}\end{table}
+
+Trong E4, từng lớp được xáo theo hạt giống đã chốt trước khi lấy các tập con lồng nhau. Hai mô hình dùng chung mã dòng ở từng tỷ lệ. Những đại lượng phải ước lượng từ dữ liệu, như từ vựng BiLSTM, IDF và trọng số lớp, được tính trên phần huấn luyện của chính lượt tương ứng. Nhãn tập kiểm tra chỉ được dùng sau khi đã chốt mô hình.
+\clearpage\section{Sơ đồ kiến trúc mô hình}\label{sec:architecture}
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{hinh/hinh_3_2.pdf}
+\caption{Luồng xử lý của bốn cấu hình chính trong E1.}\end{figure}
+
+Hai mạng BiLSTM dùng vector nhúng 300 chiều. Sau khi nối hai hướng đọc, mạng cơ bản lấy cực đại theo thời gian cho từng chiều biểu diễn. Ở biến thể chú ý, một lớp tuyến tính ánh xạ trạng thái mỗi vị trí thành một điểm vô hướng, các vị trí đệm được che trước softmax, rồi mạng cộng các trạng thái theo trọng số thu được. Đây là dạng chấm điểm tuyến tính đơn giản hơn dạng có vector ngữ cảnh minh họa ở Chương 2. Các vector fastText dùng để khởi tạo vẫn được cập nhật khi học. Đối với PhoBERT, biểu diễn ở đầu chuỗi được đưa qua đầu phân loại ba lớp.
+
+\section{Cấu hình huấn luyện mô hình}
+Trong E1, mỗi họ BiLSTM thử ba cấu hình ở hạt giống 42. BiLSTM cơ bản chọn một tầng hai chiều với kích thước ẩn 256, tốc độ học 0,0005 và dropout 0,4. Biến thể có chú ý và fastText chọn kích thước ẩn 256, tốc độ học 0,001 và dropout 0,3. Nhóm áp dụng dropout ở lớp nhúng và trước đầu phân loại~\cite{drop}. Hai mạng dùng Adam, kích thước lô 64, tối đa 20 epoch và dừng sớm sau ba epoch liên tiếp không cải thiện Macro-F1 kiểm định. Khi thay đổi hạt giống, nhóm dùng lại cấu hình đã chọn để khảo sát dao động do huấn luyện.
+
+PhoBERT trên toàn tập được tinh chỉnh trong ba epoch với AdamW, tốc độ học $2\times 10^{-5}$, dropout 0,1, kích thước lô 32, hệ số suy giảm trọng số 0,01 và tỷ lệ khởi động 10\%. Chuỗi của lượt toàn tập được giới hạn ở 64 token. Nhóm chọn trọng số theo Macro-F1 kiểm định. Riêng các đối chứng trên mẫu 341 câu dùng epoch cuối trong cùng ngân sách ba epoch. Quy định trước điểm dừng ở các lượt nhỏ giúp giữ ngân sách học đồng nhất giữa các cấu hình.
+
+\section{Mô hình cơ sở}
+Mô hình TF-IDF kết hợp hồi quy logistic dùng 39.031 đặc trưng từ đơn và cặp từ liền kề. Đầu ra gồm ba điểm tuyến tính, tương ứng 117.096 tham số kể cả hệ số chệch. Bộ phân loại được tối ưu bằng L-BFGS của PyTorch ở độ chính xác 64 bit, với điều chuẩn L2 và tối đa 250 vòng lặp. Trọng số lớp tỷ lệ nghịch với số câu của lớp trong tập huấn luyện. Nhóm thử $C\in\{0{,}1;\,1;\,10\}$ và chọn $C=10$ theo Macro-F1 kiểm định trung bình trên ba hạt giống. Điểm 0,7965 ở bước này thuộc về tập kiểm định, còn hàng mô hình cơ sở ở Chương 4 dùng tập kiểm tra.
+
+\section{Các độ đo đánh giá}
+Gọi $TP_c$, $FP_c$ và $FN_c$ lần lượt là số câu được nhận đúng, số câu bị gán nhầm vào và số câu bị bỏ sót của lớp $c$. Với ba lớp, nghiên cứu sử dụng
+\[
+ F1_c=\frac{2TP_c}{2TP_c+FP_c+FN_c},\qquad
+ \mathrm{Macro\text{-}F1}=\frac{1}{3}\sum_{c=0}^{2}F1_c,\qquad
+ \mathrm{Accuracy}=\frac{\sum_{c=0}^{2}TP_c}{N}.
+\]
+Ở đây $N$ là tổng số câu được chấm. Độ chính xác cho mỗi câu cùng một trọng số, còn Macro-F1 cho mỗi lớp cùng một trọng số. Nhóm theo dõi riêng F1 trung tính và đọc ma trận nhầm lẫn theo quy ước hàng là nhãn thật, cột là nhãn dự đoán. Đối với chênh lệch giữa hai cấu hình, khoảng bootstrap được tính bằng cách lấy lại cùng các mã câu cho cả hai, như trình bày ở Chương 4.
+
+\clearpage\section{Ma trận câu hỏi nghiên cứu và thí nghiệm}
+\begin{table}[htbp]\centering\small
+\caption{Mối liên hệ giữa câu hỏi nghiên cứu và phép đo.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Câu hỏi & Điều kiện so sánh & Đại lượng quyết định\\\midrule
+1. Lượng dữ liệu (E4) & BiLSTM và PhoBERT dùng cùng 10\%, 25\%, 50\% hoặc 100\% tập huấn luyện. & Hiệu Macro-F1 giữa hai mô hình ở từng mức và phần thay đổi của hiệu so với mức 100\%.\\
+2. Tách từ (E2) & Mỗi họ mô hình nhận hai phiên bản của cùng mẫu 341 câu. & Mức tăng do tách từ trong từng họ và hiệu giữa hai mức tăng.\\
+3. Phạm vi tinh chỉnh (E3) & Cập nhật cả mô hình, bốn tầng cuối kèm đầu phân loại hoặc chỉ đầu phân loại. & Mức giảm Macro-F1 so với tinh chỉnh toàn bộ, ngưỡng 0,01, F1 trung tính và thời gian học.\\\bottomrule
+\end{tabularx}\end{table}
+E1 cung cấp mốc so sánh trên toàn tập. E5 bổ sung bằng chứng ở mức câu để lý giải những chênh lệch mà điểm trung bình che khuất. Tập kiểm tra và thứ tự nhãn được giữ thống nhất từ E1 đến E5.
+
+\section{Thiết kế thí nghiệm loại bỏ thành phần}
+Trên 11.346 câu huấn luyện, nhóm lần lượt bỏ một thành phần của BiLSTM mở rộng trong mỗi lượt. Khi bỏ chú ý, mạng lấy cực đại theo thời gian sau khi che phần đệm. Khi bỏ fastText, mạng học vector nhúng từ đầu. Khi bỏ tách từ, mạng nhận đầu vào ở mức âm tiết.
+
+Để so sánh tác dụng của tách từ giữa BiLSTM và PhoBERT, nhóm dùng riêng 341 câu huấn luyện và 316 câu kiểm định. PhoBERT vẫn áp dụng BPE ở cả hai điều kiện. E3 dùng lại mẫu này ở hạt giống 42 để khảo sát phạm vi tinh chỉnh. Trong một lượt riêng, nhóm tinh chỉnh toàn bộ PhoBERT và bỏ trọng số lớp để đo thay đổi về độ chính xác và F1 trung tính.
+
+
+%===========================================
+% CHƯƠNG 4. THỰC NGHIỆM, KẾT QUẢ VÀ THẢO LUẬN
+%===========================================
+\chapter{Thực nghiệm, kết quả và thảo luận}
+Một hệ thống phân loại có thể dự đoán đúng gần chín trên mười phản hồi nhưng vẫn bỏ sót phần lớn các câu trung tính. Vì vậy, chương này xét đồng thời kết quả trên toàn tập và khả năng nhận diện từng lớp. Từ phép so sánh bốn mô hình, nghiên cứu lần lượt xem xét liệu ưu thế của PhoBERT có thay đổi khi dữ liệu gán nhãn giảm, tách từ giúp ích đến đâu và việc giảm số tầng được tinh chỉnh phải đánh đổi bao nhiêu về chất lượng.
+
+\section{Môi trường thực nghiệm}
+
+\subsection{Cấu hình phần cứng}
+Lượt PhoBERT toàn tập ở hạt giống 42 dùng GPU qua CUDA trên Colab, với chế độ BF16 trong huấn luyện. Mô hình hoàn thành ba epoch trong 155,45 giây. Mô hình cơ sở hồi quy logistic được huấn luyện trên CPU. Các đối chứng được báo cáo theo thời gian ghi trong nhật ký từng lượt. Một lần đo trên mỗi cấu hình chưa đủ để ước lượng biến động thời gian giữa các phiên chạy.
+
+Trong E1, hai biến thể BiLSTM được huấn luyện trên CPU
+ở hạt giống 42 và trên GPU Tesla T4 ở các hạt giống
+43 và 44. Do thiết bị thay đổi cùng hạt giống, độ lệch
+chuẩn ở Mục~\ref{sec:result} mô tả mức dao động giữa ba lượt chạy.
+Thiết kế này chưa tách riêng được ảnh hưởng của hạt giống
+và môi trường tính toán.
+
+\subsection{Công cụ và thư viện sử dụng}
+Mã thực nghiệm được viết bằng Python. Underthesea thực hiện tách từ tiếng Việt. Với mô hình cơ sở, scikit-learn tạo đặc trưng TF-IDF, còn bộ phân loại hồi quy logistic được huấn luyện bằng PyTorch với bộ tối ưu L-BFGS. Hai biến thể BiLSTM cũng được cài đặt bằng PyTorch. Thư viện Transformers cung cấp kiến trúc và bộ mã hóa đầu vào cho PhoBERT. Nhóm dùng pandas để tổng hợp dự đoán theo mã câu và Matplotlib để vẽ biểu đồ. Ứng dụng minh họa sử dụng Gradio để nhận văn bản và hiển thị kết quả của hai mô hình~\cite{tools}.
+
+\section{Thiết lập thực nghiệm}
+Sau bước lọc, tập huấn luyện còn 11.346 câu và tập kiểm định còn 1.576 câu. Tập kiểm tra chính thức giữ nguyên 3.166 câu, trong đó có 167 câu trung tính. Cấu hình và điểm dừng được xác định trước khi chấm tập kiểm tra. Cùng một mã câu được giữ xuyên suốt các lần chấm để có thể đối chiếu quyết định của từng mô hình.
+
+Thực nghiệm E1 so sánh bốn mô hình ở hạt giống 42. Hồi quy logistic và hai biến thể BiLSTM được chạy thêm với hạt giống 43 và 44. E2 kiểm tra cách tách từ và vai trò của các thành phần bổ sung trong BiLSTM. E3 thay đổi phạm vi tinh chỉnh PhoBERT và trọng số lớp trong hàm mất mát. Đối chứng tách từ giữa hai họ mô hình và các đối chứng E3 dùng cùng mẫu 341 câu huấn luyện và 316 câu kiểm định. E4 thay đổi lượng dữ liệu bằng cách lấy các tập con lồng nhau từ toàn bộ tập huấn luyện. Cuối cùng, E5 phân tích những câu bị phân loại sai.
+
+Để ước lượng độ bất định của chênh lệch Macro-F1, nhóm dùng hạt giống 2026 cho bootstrap. Mỗi lần lặp, nhóm lấy mẫu có hoàn lại, không phân tầng, gồm 3.166 mã câu kiểm tra rồi dùng cùng danh sách mã cho tất cả mô hình. Sau 1.000 lần lặp, hai phân vị 2,5\% và 97,5\% của các chênh lệch cho khoảng tin cậy 95\%. Phép đo này giữ cố định các mô hình đã học. Độ dao động giữa các lượt huấn luyện được khảo sát riêng trong E1.
+
+Nhóm lưu 32 bộ dự đoán, gồm 10 lượt E1, ba đối chứng BiLSTM trên toàn tập, sáu lượt E4 ở các mức dưới 100\% và 13 lượt trên các mẫu gồm 34, 86, 171 hoặc 341 câu. E4 ở mức 100\% dùng lại hai lượt E1. E5 phân tích các dự đoán đã có. Các chênh lệch và khoảng tin cậy được tính trước khi làm tròn số liệu trong bảng. Người đọc có thể đối chiếu \href{https://github.com/Satodayyy/uit-vsfc-phobert-bilstm/blob/bf807132d5d05f24ee0a936b3815bcc662145344/ket_qua/tat_ca.csv}{bảng kết quả từng lượt} và \href{https://github.com/Satodayyy/uit-vsfc-phobert-bilstm/blob/bf807132d5d05f24ee0a936b3815bcc662145344/ket_qua/bootstrap.csv}{16 khoảng tin cậy bootstrap} trong kho mã nguồn của nhóm.
+
+\section{Bảng kết quả thực nghiệm}\label{sec:result}
+\begin{table}[htbp]\centering
+\caption{Kết quả trên 3.166 câu kiểm tra ở hạt giống 42.}\label{tab:nhom-e1}
+\small\begin{tabular}{lrrr}\toprule
+Mô hình & Macro-F1 & Độ chính xác & F1 trung tính\\\midrule
+TF-IDF và hồi quy logistic & 0,7514 & 0,8939 & 0,4164\\
+BiLSTM & 0,7697 & 0,8945 & 0,4703\\
+BiLSTM có chú ý và fastText & 0,7650 & 0,8907 & 0,4642\\
+PhoBERT-base-v2 & 0,8385 & 0,9378 & 0,6059\\\bottomrule
+\end{tabular}\end{table}
+
+Bảng~\ref{tab:nhom-e1} cho thấy hồi quy logistic và BiLSTM có độ chính xác gần bằng nhau, lần lượt là 0,8939 và 0,8945. Tuy vậy, F1 trung tính của BiLSTM cao hơn 0,0539. Nếu chỉ xét tỷ lệ câu đúng trên toàn tập, người đọc dễ bỏ qua khác biệt này. PhoBERT đứng đầu ở cả ba chỉ số. So với BiLSTM, chênh lệch Macro-F1 là 0,0688 và chênh lệch F1 trung tính là 0,1356. Như vậy, lợi thế của PhoBERT thể hiện cả ở lớp ít gặp nhất.
+
+Qua ba hạt giống 42, 43 và 44, BiLSTM đạt Macro-F1 trung bình 0,7606 với độ lệch chuẩn mẫu 0,0089. Cấu hình có chú ý và fastText đạt trung bình 0,7470 với độ lệch chuẩn 0,0163. Cấu hình mở rộng dao động nhiều hơn trong ba lượt quan sát. Hồi quy logistic bằng PyTorch cho cùng Macro-F1 0,7514 ở cả ba lượt. Riêng PhoBERT mới có một lượt nên chưa ước lượng được độ lệch chuẩn giữa các lần khởi tạo.
+
+\clearpage\section{Biểu đồ so sánh kết quả}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.80\linewidth]{hinh/luong_nhan.png}
+\caption{Macro-F1 của BiLSTM và PhoBERT theo lượng dữ liệu gán nhãn.}\label{fig:nhom-luong}
+\end{figure}
+Hình~\ref{fig:nhom-luong} cho thấy cả hai mô hình cải thiện khi lượng dữ liệu tăng qua bốn mức khảo sát. PhoBERT đạt 0,7481 ngay với 1.135 câu, còn BiLSTM đạt 0,6196. Khi dùng đủ 11.346 câu, BiLSTM tăng nhiều hơn so với điểm xuất phát và thu hẹp một phần khoảng cách. Cả bốn mức cùng dùng hạt giống 42. Đường cong này chưa phản ánh dao động khi thay đổi hạt giống.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\linewidth]{hinh/qua_trinh_hoc.png}
+\caption{Hàm mất mát và Macro-F1 trên tập huấn luyện và tập kiểm định.}\label{fig:nhom-epoch}
+\end{figure}
+Hình~\ref{fig:nhom-epoch} cũng cho thấy vì sao cần nêu rõ tiêu chí chọn điểm dừng. Từ epoch thứ hai sang epoch thứ ba của PhoBERT, Macro-F1 kiểm định tăng từ 0,8616 lên 0,8645 trong khi mất mát kiểm định tăng từ 0,5532 lên 0,5894. Entropy chéo phụ thuộc vào xác suất mà mô hình gán cho nhãn đúng, còn Macro-F1 phụ thuộc vào nhãn cuối cùng sau khi chọn lớp có xác suất lớn nhất. Vì vậy, hai chỉ số có thể thay đổi theo hai hướng khác nhau. Theo tiêu chí Macro-F1, PhoBERT được chọn ở epoch thứ ba và BiLSTM ở epoch thứ mười một.
+
+\section{Kết quả thí nghiệm loại bỏ thành phần}
+\subsection{Cơ chế chú ý, fastText và tách từ}
+Từ BiLSTM có chú ý và fastText đạt 0,7650, bỏ chú ý đưa Macro-F1 xuống 0,7449. Mức giảm 0,0201 có khoảng tin cậy 95\% từ 0,0012 đến 0,0399. Bỏ fastText đưa điểm xuống 0,7505 với khoảng tin cậy của mức giảm từ $-0{,}0043$ đến 0,0332. Bỏ tách từ đưa điểm xuống 0,7431, giảm 0,0219 với khoảng từ 0,0022 đến 0,0429. Trong cấu hình mở rộng, cả chú ý và tách từ đều có mức giảm quan sát được với khoảng tin cậy nằm trên 0 khi bị loại bỏ. Kết quả cho fastText còn bất định. Cấu hình đầy đủ chạy trên CPU, còn ba lượt loại bỏ thành phần chạy trên Tesla T4. Khoảng tin cậy chỉ phản ánh biến động do lấy mẫu câu kiểm tra. Chưa thể tách riêng ảnh hưởng của thiết bị và của từng thành phần bị loại bỏ.
+
+\subsection{Phạm vi tinh chỉnh và trọng số lớp}
+\begin{table}[htbp]\centering
+\caption{Kết quả trên 3.166 câu kiểm tra của các biến thể PhoBERT học từ 341 câu.}\label{tab:nhom-e3}
+\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Cấu hình & Macro-F1 & Độ chính xác & F1 trung tính & Giây học\\\midrule
+Tinh chỉnh toàn bộ & 0,5825 & 0,8045 & 0,1006 & 51,5\\
+Bốn tầng cuối và đầu phân loại & 0,5348 & 0,7716 & 0,0237 & 52,6\\
+Chỉ mở đầu phân loại & 0,3866 & 0,5190 & 0,0758 & 3,0\\
+Toàn bộ, bỏ trọng số lớp & 0,5700 & 0,8329 & 0,0000 & 9,3\\\bottomrule
+\end{tabular}\end{table}
+Trong lượt đo trên mẫu nhỏ, mở bốn tầng cuối mất 52,6 giây, so với 51,5 giây khi tinh chỉnh toàn bộ. Số tầng cập nhật ít hơn chưa đem lại mức tiết kiệm thời gian quan sát được. Macro-F1 giảm 0,0477 và F1 trung tính giảm từ 0,1006 xuống 0,0237. Chỉ cập nhật đầu phân loại rút thời gian còn 3,0 giây nhưng Macro-F1 giảm sâu hơn, xuống 0,3866.
+
+Khi bỏ trọng số lớp, số câu dự đoán đúng tăng từ 2.547 lên 2.637 trong 3.166 câu kiểm tra, tương ứng với mức tăng độ chính xác từ 0,8045 lên 0,8329 (Bảng~\ref{tab:nhom-e3}). Tuy nhiên, số câu trung tính được nhận đúng giảm từ 9 xuống 0 trong tổng số 167 câu. Mô hình không còn dự đoán câu nào thuộc lớp trung tính. Kết quả này cho thấy nếu chỉ dựa vào độ chính xác để chọn hàm mất mát, nhóm có thể chọn một cấu hình bỏ sót toàn bộ lớp ít gặp nhất.
+
+\section{Phân tích lỗi}
+\subsection{Đọc ma trận nhầm lẫn và tính F1 lớp trung tính}
+Trong 167 câu thực sự trung tính, hồi quy logistic nhận đúng 66 câu, xếp 54 câu vào lớp tiêu cực và 47 câu vào lớp tích cực. Theo chiều ngược lại, mô hình gán nhãn trung tính cho 38 câu tiêu cực và 46 câu tích cực. Do đó, khi xem trung tính là lớp cần nhận diện, số dương tính thật là 66, số âm tính giả là 101 và số dương tính giả là 84. Thay số vào công thức thu được
+\[
+  \mathrm{Recall}_{\text{trung tính}}=\frac{66}{167}\approx 0{,}3952,\qquad
+  F1_{\text{trung tính}}=\frac{2\times66}{2\times66+84+101}\approx 0{,}4164.
+\]
+Tổng ba ô trên đường chéo của ma trận nhầm lẫn là $1\,322 + 66 + 1\,442 = 2\,830$. Mô hình dự đoán đúng 2.830 trong 3.166 câu, tương ứng với độ chính xác 89,39\%. Nếu nhà trường muốn tập hợp các phản hồi mang tính mô tả để đọc riêng, tỷ lệ 66 trên 167 cho biết trực tiếp bao nhiêu câu trung tính thực sự sẽ xuất hiện trong danh sách do mô hình chọn.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{hinh/nham_lan.png}
+\caption{Ma trận nhầm lẫn của hai mô hình. Hàng là nhãn thật, cột là nhãn dự đoán.}\label{fig:nhom-cm}
+\end{figure}
+Trên 167 câu trung tính, BiLSTM nhận đúng 83 câu, còn PhoBERT nhận đúng 93 câu như thể hiện trên Hình~\ref{fig:nhom-cm}. Trong 74 câu trung tính mà PhoBERT bỏ sót, 27 câu bị xếp vào lớp tiêu cực và 47 câu vào lớp tích cực. Mô hình cũng gán nhãn trung tính cho 47 câu thuộc hai lớp còn lại. Từ đó, F1 trung tính bằng $186/(186+74+47)\approx 0{,}6059$.
+
+\subsection{Dạng câu dễ nhầm và ảnh hưởng của độ dài}
+Nhóm đọc lại 20 trường hợp dự đoán sai và ba trường hợp dự đoán đúng. Ở câu có mã 2938, sinh viên nhận xét về việc sửa bài tập khó và khen giảng viên nhiệt tình. Nhãn tham chiếu là tích cực, còn BiLSTM chọn tiêu cực. Cụm nói về độ khó nằm trong một nhận xét có lời khen rõ ràng, cho thấy cần đọc cả câu để hiểu đối tượng được đánh giá. Ở câu 1833, sinh viên nhận xét phần học thiên về lý thuyết suông. BiLSTM chọn trung tính trong khi nhãn tham chiếu là tiêu cực. Các nhận xét trên chỉ mô tả nội dung của hai câu. Muốn xác định từ nào tác động đến mô hình, cần thử thay đổi đầu vào và so sánh đầu ra một cách có kiểm soát.
+
+Trong nhóm 1.443 câu dài từ 1 đến 10 đơn vị cách nhau bằng khoảng trắng, BiLSTM sai 169 câu và PhoBERT sai 91 câu. Ở nhóm 568 câu có từ 21 đơn vị trở lên, hai mô hình lần lượt sai 46 và 26 câu. Dù tỷ lệ sai thấp hơn ở nhóm dài, Macro-F1 của BiLSTM giảm từ 0,7913 xuống 0,6133 và của PhoBERT giảm từ 0,8681 xuống 0,7188 giữa hai nhóm. Riêng F1 trung tính trong nhóm dài lần lượt là 0 và 0,2500. Trong nhóm ngắn có 110 câu trung tính trên 1.443 câu, còn nhóm dài chỉ có 12 trên 568 câu. Vì vậy, F1 trung tính ở nhóm dài rất nhạy với từng dự đoán và các số đo này chưa đủ để quy nguyên nhân nhầm lẫn cho độ dài câu.
+\clearpage\section{Thảo luận và trả lời các câu hỏi nghiên cứu}
+\subsection{Lợi thế của PhoBERT khi lượng dữ liệu có nhãn thay đổi}
+\begin{table}[htbp]\centering
+\caption{Macro-F1 và khoảng tin cậy 95\% của hiệu PhoBERT trừ BiLSTM.}\label{tab:nhom-rq1}
+\small\begin{tabular}{rrrrrl}\toprule
+Tỷ lệ & Số câu & BiLSTM & PhoBERT & Hiệu & Khoảng tin cậy\\\midrule
+10\% & 1.135 & 0,6196 & 0,7481 & 0,1285 & [0,1034; 0,1529]\\
+25\% & 2.836 & 0,6944 & 0,7966 & 0,1022 & [0,0789; 0,1270]\\
+50\% & 5.673 & 0,7278 & 0,8029 & 0,0751 & [0,0488; 0,0987]\\
+100\% & 11.346 & 0,7697 & 0,8385 & 0,0688 & [0,0465; 0,0911]\\\bottomrule
+\end{tabular}\end{table}
+Bảng~\ref{tab:nhom-rq1} cho thấy khoảng cách lớn nhất ở mức 10\% và giảm dần qua bốn mức dữ liệu. So với mức 100\%, phần chênh thêm ở mức 10\% là 0,0598 với khoảng tin cậy từ 0,0281 đến 0,0924. Ở mức 25\%, phần chênh thêm là 0,0334 với khoảng từ 0,0047 đến 0,0598. Cả hai phép so sánh đều ủng hộ giả thuyết lợi thế của PhoBERT lớn hơn khi dữ liệu còn ít. Ở mức 50\%, phần chênh thêm là 0,0063 và khoảng tin cậy chứa 0, từ $-0{,}0210$ đến 0,0331.
+
+\subsection{Mức hưởng lợi từ tách từ}
+Trên cùng mẫu 341 câu, tách từ đưa Macro-F1 của BiLSTM từ 0,6220 lên 0,6320, tăng 0,0100 với khoảng tin cậy 95\% từ $-0{,}0092$ đến 0,0285. Với PhoBERT, điểm tăng từ 0,5388 lên 0,5825, tức tăng 0,0437 với khoảng từ 0,0222 đến 0,0658. Hiệu giữa hai mức tăng là 0,0337, với khoảng tin cậy từ 0,0044 đến 0,0628. Phép đối chứng theo cặp vì vậy ủng hộ giả thuyết thứ hai trên mẫu và hạt giống đã khảo sát.
+
+\subsection{Khả năng giữ chất lượng khi chỉ mở bốn tầng cuối}
+Chương 1 đặt trước ngưỡng suy giảm chấp nhận được là 0,01 Macro-F1. Tinh chỉnh toàn bộ đạt 0,5825 và mở bốn tầng cuối đạt 0,5348. Mức giảm 0,0477 có khoảng tin cậy 95\% từ 0,0297 đến 0,0678, nằm hoàn toàn phía trên ngưỡng 0,01. Do đó, dữ liệu ở mẫu 341 câu bác bỏ giả thuyết thứ ba theo tiêu chí đã đặt. F1 trung tính cũng giảm rõ rệt trong đối chứng này.
+
+\clearpage\section{Minh họa hoạt động của hệ thống}
+Nhóm sử dụng ứng dụng Gradio trong tệp \texttt{demo.py} để so sánh BiLSTM và PhoBERT. Khi chạy lệnh \texttt{python demo.py}, ứng dụng mở máy chủ cục bộ tại \url{http://127.0.0.1:7860}. Người dùng nhập một phản hồi vào ô \textit{Phản hồi của sinh viên} hoặc chọn một câu mẫu, sau đó nhấn nút \textit{Phân loại}. Hai mô hình xử lý cùng một câu và trả về ba xác suất softmax cho mỗi mô hình. Giao diện đặt hai kết quả cạnh nhau để người dùng đối chiếu.
+
+Một câu mẫu trong ứng dụng là \textit{“Thầy giải thích rõ, nhưng phần thực hành hơi ngắn.”} Vế đầu khen cách giảng, còn vế sau góp ý về thời lượng thực hành. Mỗi mô hình chỉ chọn một nhãn cho cả câu. Vì vậy, ngay cả khi một lớp có xác suất cao, người đọc vẫn cần xem lại hai vế để hiểu đầy đủ phản hồi.
+
+Câu mẫu trên dùng để minh họa thao tác với giao diện. Để đánh giá dự đoán đúng hay sai, nhóm đối chiếu ba câu có nhãn tham chiếu trong tập kiểm tra với kết quả đã lưu của hai lượt \texttt{bi\_42} và \texttt{pho\_42} ở E1.
+
+\begin{table}[!ht]\centering\small
+\caption{Ví dụ đối chiếu dự đoán trên tập kiểm tra ở hạt giống 42.}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}Xlll@{}}
+\toprule
+Mã & Phản hồi & Nhãn thật & BiLSTM & PhoBERT\\\midrule
+2938 & Sửa bài tập khó, giảng viên nhiệt tình. & Tích cực & Tiêu cực & Tích cực\\
+1511 & Không có điều gì không hài lòng. & Tích cực & Trung tính & Trung tính\\
+2930 & Thầy luôn tận tâm với sinh viên. & Tích cực & Tích cực & Tích cực\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Ba phản hồi trên đều có nhãn tích cực. Ở câu 2938, chỉ PhoBERT dự đoán đúng. Ở câu 1511, cả hai mô hình đều dự đoán trung tính trước cách diễn đạt có hai lần phủ định. Ở câu 2930, cả hai đều nhận đúng lời khen trực tiếp. Khi trình bày, nhóm chỉ chỉnh chữ hoa đầu câu và khoảng trắng trước dấu câu trong các ví dụ từ \href{https://github.com/Satodayyy/uit-vsfc-phobert-bilstm/blob/bf807132d5d05f24ee0a936b3815bcc662145344/ket_qua/E5_vi_du.csv}{tệp ví dụ E5}.
+
+\noindent\textbf{Cách kiểm tra một dự đoán.} Trong thư mục \texttt{ket\_qua/du\_doan/}, người đọc tìm cùng giá trị \texttt{id\_dong} trong hai tệp \texttt{bi\_42.csv} và \texttt{pho\_42.csv}, sau đó đối chiếu cột \texttt{du\_doan} với cột \texttt{nhan\_that}. Chẳng hạn, ở mã 2938, nhãn thật là 2, BiLSTM trả về 0 và PhoBERT trả về 2. Các tệp này lưu nhãn rời rạc nên không cho biết xác suất của từng lớp.
+
+%===========================================
+% CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+%===========================================
+\chapter{Kết luận và hướng phát triển}
+\section{Kết luận theo các câu hỏi nghiên cứu}
+Đề tài xuất phát từ nhu cầu đọc một lượng lớn phản hồi sinh viên mà vẫn nhận ra được những ý kiến ít gặp. Trên tập kiểm tra chính thức của UIT-VSFC, PhoBERT tinh chỉnh toàn bộ cho kết quả cao nhất trong bốn cấu hình ở hạt giống 42. Tuy nhiên, lựa chọn mô hình cho một đơn vị đào tạo còn phụ thuộc vào lượng dữ liệu có thể gán nhãn, cách xử lý tiếng Việt và thời gian dành cho huấn luyện. Ba câu hỏi nghiên cứu cho phép xác định điều kiện áp dụng của kết quả này.
+
+Đối với câu hỏi thứ nhất, lợi thế của PhoBERT so với BiLSTM rõ nhất khi chỉ có 1.135 câu huấn luyện. Chênh lệch Macro-F1 ở mức này là 0,1285, gần gấp đôi mức 0,0688 khi dùng đủ 11.346 câu. Kết quả ủng hộ việc sử dụng mô hình tiền huấn luyện ở giai đoạn đầu thu thập dữ liệu trong phạm vi bốn mức E4 đã khảo sát. Trên mẫu thăm dò nhỏ hơn gồm 341 câu ở E2, BiLSTM đạt 0,6320 và PhoBERT đạt 0,5825 khi cùng dùng văn bản đã tách từ. Lượt này dùng điểm dừng cố định và tập kiểm định riêng nên không thể xem là điểm thứ năm trên đường cong E4. Điểm ở một tập con chưa xác định được số câu tối thiểu cần gán nhãn cho một trường khác, bởi cả cách diễn đạt lẫn tỷ lệ các lớp đều có thể thay đổi.
+
+Đối với câu hỏi thứ hai, trong đối chứng 341 câu, PhoBERT hưởng lợi từ tách từ nhiều hơn BiLSTM. Hiệu giữa hai mức tăng là 0,0337 và khoảng bootstrap từ 0,0044 đến 0,0628. Kết luận áp dụng cho Underthesea và hạt giống 42. Riêng mức tăng của BiLSTM có khoảng tin cậy chứa 0.
+
+Đối với câu hỏi thứ ba, mở bốn tầng cuối làm giảm 0,0477 Macro-F1 so với tinh chỉnh toàn bộ. Cận dưới của khoảng tin cậy là 0,0297, cao hơn ngưỡng 0,01 đã đặt. Cấu hình bốn tầng cũng cần 52,6 giây so với 51,5 giây của cấu hình toàn bộ trong lượt đo. Với mẫu 341 câu và mục tiêu duy trì chất lượng, kết quả ủng hộ tinh chỉnh toàn bộ. Phương án chỉ mở đầu phân loại học nhanh hơn nhưng chỉ đạt Macro-F1 0,3866.
+
+\section{Những đóng góp của đề tài}
+
+Nhóm đánh giá bốn cấu hình trên cùng tập kiểm tra và sử dụng Macro-F1 làm thước đo chính. Với từng phương pháp, nhóm xác định quy tắc chọn cấu hình và điểm dừng trước khi chấm tập kiểm tra. Việc giữ cố định mã câu kiểm tra cho phép so sánh theo cặp, xem lại từng trường hợp bất đồng và tính khoảng tin cậy cho chính đại lượng mà câu hỏi nghiên cứu quan tâm. Trong đối chứng tách từ, cách làm này giúp phân biệt mức cải thiện của từng mô hình với chênh lệch giữa hai mức cải thiện.
+
+Đóng góp về phân tích là chỉ ra hệ quả cụ thể của mất cân bằng lớp. Hồi quy logistic đạt độ chính xác 89,39\% nhưng chỉ tìm lại được 66 trong 167 câu trung tính. Thí nghiệm bỏ trọng số lớp còn cho thấy độ chính xác có thể tăng ngay cả khi F1 trung tính giảm về 0. Việc công bố dự đoán theo mã câu, ma trận nhầm lẫn và ví dụ có diễn giải giúp người đọc kiểm tra những kết luận này từ dữ liệu.
+
+Về sản phẩm, nhóm xây dựng quy trình từ tiền xử lý đến huấn luyện, chấm điểm và tổng hợp kết quả, kèm cấu hình, nhật ký và mã băm của trọng số. Nhóm sử dụng ứng dụng Gradio để minh họa kết quả của BiLSTM và PhoBERT trên cùng một phản hồi. Người dùng có thể thay đổi từng vế trong câu và quan sát sự thay đổi của nhãn dự đoán cũng như xác suất của từng lớp.
+
+\section{Những hạn chế của nghiên cứu}
+Giới hạn thứ nhất nằm ở dữ liệu. UIT-VSFC phản ánh một nguồn phản hồi bằng tiếng Việt và chỉ gán một nhãn cảm xúc cho mỗi câu. Một câu vừa khen cách giảng vừa góp ý về thực hành có thể chứa hai thái độ đều có ý nghĩa đối với nhà trường. Ngoài ra, tập kiểm tra chỉ có 167 câu trung tính. Khi tiếp tục chia theo độ dài, số mẫu của lớp này càng ít, khiến F1 nhạy với một số nhỏ dự đoán thay đổi.
+
+Giới hạn thứ hai nằm ở thiết kế thực nghiệm. PhoBERT và các thí nghiệm loại bỏ thành phần chỉ chạy ở hạt giống 42. Bootstrap ước lượng được ảnh hưởng của việc lấy mẫu câu kiểm tra nhưng không bao quát biến động do khởi tạo hay thứ tự lô huấn luyện. Hai câu hỏi về tách từ và số tầng được khảo sát trên 341 câu huấn luyện với một công cụ tách từ. Việc mở rộng kết luận sang toàn bộ dữ liệu hoặc một công cụ khác cần có đối chứng tương ứng. Hơn nữa, PhoBERT và BiLSTM khác nhau cả về kiến trúc, quy mô tham số và lịch sử tiền huấn luyện, nên khoảng cách giữa chúng đo hiệu quả của hai cấu hình hoàn chỉnh.
+
+Giới hạn cuối cùng thuộc về ứng dụng. Các ví dụ được chọn đọc sâu có tác dụng giải thích dạng lỗi nhưng không cho biết tần suất của từng dạng trong toàn bộ phản hồi. Ứng dụng Gradio hiện phục vụ trình diễn cục bộ. Nhóm chưa đánh giá hiệu quả sử dụng trong quy trình khảo sát thực tế của một trường đại học. Độ tin cậy của xác suất đầu ra và chất lượng quyết định khi nhân viên đào tạo sử dụng kết quả vẫn là những câu hỏi mở.
+
+\clearpage\section{Hướng mở rộng và phát triển}
+Ưu tiên đầu tiên là kiểm tra độ ổn định của các kết quả trên mẫu 341 câu. Nhóm có thể lặp lại thí nghiệm tách từ và mở bốn tầng cuối với nhiều hạt giống, trước hết trên mẫu 341 câu rồi trên các mẫu lớn hơn. Giữ nguyên cách ghép cặp theo mã câu và báo cáo thêm độ dao động giữa các lần huấn luyện sẽ cho biết chênh lệch 0,0337 của tách từ có lặp lại hay thay đổi dấu. Với số tầng tinh chỉnh, ngưỡng 0,01 nên được giữ từ trước khi đo để các kết quả mới có cùng cơ sở đối chiếu.
+
+Hướng thứ hai là cải thiện khả năng nhận diện lớp trung tính. Có thể ưu tiên gán nhãn bổ sung những câu mô tả sự việc, góp ý gián tiếp và câu chứa hai vế trái chiều. Việc cho hai người gán nhãn độc lập trên một phần dữ liệu sẽ giúp phân biệt lỗi mô hình với trường hợp bản thân nhãn còn gây tranh luận. Nếu mục tiêu là hỗ trợ nhà trường xác định vấn đề cần cải tiến, có thể mở rộng đơn vị phân tích từ toàn câu sang từng khía cạnh như cách giảng, nội dung môn học và thời lượng thực hành.
+
+Cuối cùng, trước khi dùng hệ thống cho một học kỳ mới, cần đánh giá trên phản hồi thu thập tại chính đơn vị triển khai. Một phép thử có ý nghĩa thực tiễn là dành riêng dữ liệu của học kỳ sau để đo F1 từng lớp, hiệu chỉnh xác suất trên tập kiểm định và chuyển những câu có độ tin cậy thấp cho người đọc lại. Khi ấy, hiệu quả của hệ thống có thể được đánh giá thêm bằng lượng phản hồi cần rà soát và số ý kiến quan trọng được nhận diện đúng.
+
+
+%-------------------------------------------
+% TÀI LIỆU THAM KHẢO
+%-------------------------------------------
+\clearpage
+\begin{spacing}{1.15}\raggedright
+\begin{thebibliography}{99}\phantomsection\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibitem{uit} K. V. Nguyen và cộng sự (2018). \emph{UIT-VSFC: Vietnamese Students' Feedback Corpus for Sentiment Analysis}. KSE, 19–24. \href{https://www.semanticscholar.org/paper/UIT-VSFC\%3A-Vietnamese-Students\%E2\%80\%99-Feedback-Corpus-for-Nguyen-Nguyen/2bac8a94090719bc3d94b02711b7999d4b91db57?utm_source=direct_link}{Semantic Scholar}.
+\bibitem{bojan} P. Bojanowski và cộng sự (2017). Enriching Word Vectors with Subword Information. TACL.
+\bibitem{fasttext} E. Grave và cộng sự (2018). \emph{Learning Word Vectors for 157 Languages}. LREC. Vector tiếng Việt 300 chiều. \url{https://fasttext.cc/docs/en/crawl-vectors.html}
+\bibitem{bengio} Y. Bengio, P. Simard và P. Frasconi (1994). \href{https://pubmed.ncbi.nlm.nih.gov/18267787/}{Learning Long-Term Dependencies with Gradient Descent Is Difficult}. IEEE Transactions on Neural Networks, 5(2), 157–166.
+\bibitem{lstm} S. Hochreiter và J. Schmidhuber (1997). \emph{Long Short-Term Memory}. Neural Computation, 9(8), 1735–1780.
+\bibitem{gers} F. A. Gers, J. Schmidhuber và F. Cummins (2000). \href{https://pubmed.ncbi.nlm.nih.gov/11032042/}{Learning to Forget: Continual Prediction with LSTM}. Neural Computation, 12(10), 2451–2471.
+\bibitem{birnn} M. Schuster và K. K. Paliwal (1997). \emph{Bidirectional Recurrent Neural Networks}. IEEE Transactions on Signal Processing, 45(11), 2673–2681.
+\bibitem{bah} D. Bahdanau, K. Cho và Y. Bengio (2015). Neural Machine Translation by Jointly Learning to Align and Translate. ICLR.
+\bibitem{yang} Z. Yang và cộng sự (2016). Hierarchical Attention Networks for Document Classification. NAACL-HLT.
+\bibitem{vas} A. Vaswani và cộng sự (2017). Attention Is All You Need. NeurIPS.
+\bibitem{adam} D. P. Kingma và J. Ba (2015). Adam: A Method for Stochastic Optimization. ICLR.
+\bibitem{adamw} I. Loshchilov và F. Hutter (2019). Decoupled Weight Decay Regularization. ICLR.
+\bibitem{idf} K. Spärck Jones (1972). A Statistical Interpretation of Term Specificity and Its Application in Retrieval. Journal of Documentation.
+\bibitem{tools} PyTorch, Transformers, scikit-learn và Gradio. Tài liệu công cụ. \url{https://pytorch.org}, \url{https://huggingface.co/docs/transformers}, \url{https://scikit-learn.org}, \url{https://www.gradio.app}
+\bibitem{dodge} J. Dodge và cộng sự (2019). Show Your Work: Improved Reporting of Experimental Results. EMNLP-IJCNLP.
+\bibitem{elmo} M. Peters và cộng sự (2018). Deep Contextualized Word Representations. NAACL-HLT.
+\bibitem{ulm} J. Howard và S. Ruder (2018). Universal Language Model Fine-tuning for Text Classification. ACL.
+\bibitem{bert} J. Devlin và cộng sự (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL-HLT.
+\bibitem{rob} Y. Liu và cộng sự (2019). RoBERTa: A Robustly Optimized BERT Pretraining Approach. arXiv:1907.11692.
+\bibitem{phobert} D. Q. Nguyen và A. T. Nguyen (2020). \emph{PhoBERT: Pre-trained language models for Vietnamese}. Findings of EMNLP. \url{https://aclanthology.org/2020.findings-emnlp.92/}
+\bibitem{bpe} R. Sennrich, B. Haddow và A. Birch (2016). Neural Machine Translation of Rare Words with Subword Units. ACL.
+\bibitem{weights} VinAI. Trọng số và hướng dẫn tách từ. \url{https://huggingface.co/vinai/phobert-base-v2} và \url{https://github.com/VinAIResearch/PhoBERT}
+\bibitem{xlm} A. Conneau và cộng sự (2020). Unsupervised Cross-lingual Representation Learning at Scale. ACL.
+\bibitem{viso} N. Nguyen và cộng sự (2023). ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing. \href{https://aclanthology.org/2023.emnlp-main.315/}{EMNLP, 5191–5207}.
+\bibitem{yos} J. Yosinski và cộng sự (2014). How Transferable Are Features in Deep Neural Networks? NeurIPS.
+\bibitem{jaw} G. Jawahar, B. Sagot và D. Seddah (2019). What Does BERT Learn about the Structure of Language? ACL.
+\bibitem{ten} I. Tenney, D. Das và E. Pavlick (2019). BERT Rediscovers the Classical NLP Pipeline. ACL.
+\bibitem{sun} C. Sun và cộng sự (2019). How to Fine-Tune BERT for Text Classification? CCL.
+\bibitem{peter} M. Peters, S. Ruder và N. A. Smith (2019). To Tune or Not to Tune? Adapting Pretrained Representations to Diverse Tasks. RepL4NLP.
+\bibitem{lstmvariants} V. D. Nguyen, K. V. Nguyen và N. L.-T. Nguyen (2018). Variants of Long Short-Term Memory for Sentiment Analysis on Vietnamese Students’ Feedback Corpus. \href{https://dblp.org/rec/conf/kse/NguyenNN18a.html}{KSE, 306–311}.
+\bibitem{card} UIT NLP Group. Bản dữ liệu và mô tả nhãn. \url{https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback}
+\bibitem{under} Underthesea. Bộ tách từ tiếng Việt, phiên bản 9.5.0. \url{https://github.com/undertheseanlp/underthesea}
+\bibitem{drop} N. Srivastava và cộng sự (2014). Dropout: A Simple Way to Prevent Neural Networks from Overfitting. JMLR.
+\end{thebibliography}
+\end{spacing}
+
+
+\end{document}
